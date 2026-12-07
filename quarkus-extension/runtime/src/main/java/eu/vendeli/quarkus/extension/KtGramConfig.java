@@ -31,7 +31,7 @@ public interface KtGramConfig {
     boolean shareHttpClient();
 
     /**
-     * The maximum number of retries for handling updates.
+     * How many times long polling is started before giving up after unrecoverable failures.
      */
     @WithDefault("5")
     int maxHandlingRetries();
@@ -58,6 +58,7 @@ public interface KtGramConfig {
 
         /**
          * The identifier for this bot, used to match a {@code BotConfiguration} bean.
+         * Must be unique when several bots are configured.
          */
         @WithDefault("KtGram")
         String identifier();

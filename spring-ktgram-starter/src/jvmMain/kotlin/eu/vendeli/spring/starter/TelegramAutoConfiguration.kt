@@ -55,7 +55,7 @@ open class TelegramAutoConfiguration(
         currentTry: Int = 1,
     ) {
         try {
-            if (currentTry >= config.maxHandlingRetries) {
+            if (currentTry > config.maxHandlingRetries) {
                 logger.error("Max handling retries reached")
                 return
             }

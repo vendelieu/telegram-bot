@@ -9,7 +9,7 @@ import kotlin.reflect.KClass
 /**
  * Resolves handler classes from the CDI container.
  *
- * Classes that are not CDI beans (or are requested with constructor arguments)
+ * Classes that are not CDI beans, resolve to several beans, or are requested with constructor arguments
  * fall back to KtGram's default [ClassManagerImpl].
  */
 @Singleton
@@ -18,8 +18,9 @@ class QuarkusClassManager : ClassManager {
 
     override fun getInstance(kClass: KClass<*>, vararg initParams: Any?): Any {
         if (initParams.isEmpty()) {
-            val handle = Arc.container().instance(kClass.java)
-            if (handle.isAvailable) return handle.get()
+            // isResolvable is false for unsatisfied and for ambiguous beans, both fall back below.
+            val bean = Arc.container().select(kClass.java)
+            if (bean.isResolvable) return bean.get()
         }
         return fallback.getInstance(kClass, *initParams)
     }
