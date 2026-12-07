@@ -31,7 +31,7 @@ class EditMessageChecklistAction(
  * Use this method to edit a checklist on behalf of a connected business account. On success, the edited Message is returned.
  *
  * [Api reference](https://core.telegram.org/bots/api#editmessagechecklist)
- * @param businessConnectionId Unique identifier of the business connection on behalf of which the message will be sent
+ * @param businessConnectionId Unique identifier of the business connection on behalf of which the message to be edited was sent
  * @param chatId Unique identifier for the target chat or username of the target bot in the format @username
  * @param messageId Unique identifier for the target message
  * @param checklist A JSON-serialized object for the new checklist

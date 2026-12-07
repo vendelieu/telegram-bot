@@ -232,6 +232,28 @@ class RichTextDslTest : BotTestContext() {
     }
 
     @Test
+    fun `expandable blockquote holds nested blocks`() {
+        val message = InputRichMessage {
+            expandableBlockquote(credit = "Someone") {
+                paragraph("first")
+                paragraph("second")
+            }
+        }
+        val expected = InputRichBlock.ExpandableBlockQuotation(
+            listOf(
+                InputRichBlock.Paragraph(RichText.Plain("first")),
+                InputRichBlock.Paragraph(RichText.Plain("second")),
+            ),
+            RichText.Plain("Someone"),
+        )
+
+        message.blocks shouldBe listOf(expected)
+        serde.encodeToString(InputRichBlock.serializer(), expected) shouldBe
+            """{"type":"expandable_blockquote","blocks":[{"type":"paragraph","text":"first"},""" +
+            """{"type":"paragraph","text":"second"}],"credit":"Someone"}"""
+    }
+
+    @Test
     fun `InputRichMessage applies message level options`() {
         val message = InputRichMessage {
             isRtl = true

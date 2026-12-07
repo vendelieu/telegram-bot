@@ -11,7 +11,7 @@ import kotlinx.serialization.Serializable
  * [Api reference](https://core.telegram.org/bots/api#businessconnection)
  * @property id Unique identifier of the business connection
  * @property user Business account user that created the business connection
- * @property userChatId Identifier of a private chat with the user who created the business connection. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type are safe for storing this identifier.
+ * @property userChatId Identifier of a private chat with the user who created the business connection. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type is safe for storing this identifier.
  * @property date Date the connection was established in Unix time
  * @property rights Optional. Rights of the business bot
  * @property isEnabled True, if the connection is active

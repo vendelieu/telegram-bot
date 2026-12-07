@@ -25,7 +25,7 @@ class GetMyDefaultAdministratorRightsAction(
  * Use this method to get the current default administrator rights of the bot. Returns ChatAdministratorRights on success.
  *
  * [Api reference](https://core.telegram.org/bots/api#getmydefaultadministratorrights)
- * @param forChannels Pass True to get default administrator rights of the bot in channels. Otherwise, default administrator rights of the bot for groups and supergroups will be returned.
+ * @param forChannels Pass True to get the default administrator rights of the bot in channels. Otherwise, the default administrator rights of the bot for groups and supergroups will be returned.
  * @returns [ChatAdministratorRights]
  */
 @TgAPI

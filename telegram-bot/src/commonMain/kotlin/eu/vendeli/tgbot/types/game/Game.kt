@@ -6,7 +6,7 @@ import eu.vendeli.tgbot.types.media.PhotoSize
 import kotlinx.serialization.Serializable
 
 /**
- * This object represents a game. Use BotFather to create and edit games, their short names will act as unique identifiers.
+ * This object represents a game. Use BotFather to create and edit games; their short names will act as unique identifiers.
  *
  * [Api reference](https://core.telegram.org/bots/api#game)
  * @property title Title of the game

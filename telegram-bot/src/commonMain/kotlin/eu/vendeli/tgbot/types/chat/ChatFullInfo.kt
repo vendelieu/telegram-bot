@@ -18,7 +18,7 @@ import kotlinx.serialization.Serializable
  * This object contains full information about a chat.
  *
  * [Api reference](https://core.telegram.org/bots/api#chatfullinfo)
- * @property id Unique identifier for this chat. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this identifier.
+ * @property id Unique identifier for this chat. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this identifier.
  * @property type Type of the chat, can be either "private", "group", "supergroup" or "channel"
  * @property title Optional. Title, for supergroups, channels and group chats
  * @property username Optional. Username, for private chats, supergroups and channels if available
@@ -43,7 +43,7 @@ import kotlinx.serialization.Serializable
  * @property emojiStatusCustomEmojiId Optional. Custom emoji identifier of the emoji status of the chat or the other party in a private chat
  * @property emojiStatusExpirationDate Optional. Expiration date of the emoji status of the chat or the other party in a private chat, in Unix time, if any
  * @property bio Optional. Bio of the other party in a private chat
- * @property hasPrivateForwards Optional. True, if privacy settings of the other party in the private chat allows to use tg://user?id=<user_id> links only in chats with the user
+ * @property hasPrivateForwards Optional. True, if the privacy settings of the other party in the private chat allow using tg://user?id=<user_id> links only in chats with the user
  * @property hasRestrictedVoiceAndVideoMessages Optional. True, if the privacy settings of the other party restrict sending voice and video note messages in the private chat
  * @property joinToSendMessages Optional. True, if users need to join the supergroup before they can send messages
  * @property joinByRequest Optional. True, if all users directly joining the supergroup without using an invite link need to be approved by supergroup administrators
@@ -63,7 +63,7 @@ import kotlinx.serialization.Serializable
  * @property stickerSetName Optional. For supergroups, name of the group sticker set
  * @property canSetStickerSet Optional. True, if the bot can change the group sticker set
  * @property customEmojiStickerSetName Optional. For supergroups, the name of the group's custom emoji sticker set. Custom emoji from this set can be used by all users and bots in the group.
- * @property linkedChatId Optional. Unique identifier for the linked chat, i.e. the discussion group identifier for a channel and vice versa; for supergroups and channel chats. This identifier may be greater than 32 bits and some programming languages may have difficulty/silent defects in interpreting it. But it is smaller than 52 bits, so a signed 64 bit integer or double-precision float type are safe for storing this identifier.
+ * @property linkedChatId Optional. Unique identifier for the linked chat, i.e. the discussion group identifier for a channel and vice versa; for supergroups and channel chats. This identifier may be greater than 32 bits and some programming languages may have difficulty/silent defects in interpreting it. But it is smaller than 52 bits, so a signed 64-bit integer or double-precision float type is safe for storing this identifier.
  * @property location Optional. For supergroups, the location to which the supergroup is connected
  * @property rating Optional. For private chats, the rating of the user if any
  * @property firstProfileAudio Optional. For private chats, the first audio added to the profile of the user

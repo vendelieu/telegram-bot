@@ -37,7 +37,7 @@ class PromoteChatMemberAction(
  * @param canManageVideoChats Pass True if the administrator can manage video chats
  * @param canRestrictMembers Pass True if the administrator can restrict, ban or unban chat members, or access supergroup statistics. For backward compatibility, defaults to True for promotions of channel administrators.
  * @param canPromoteMembers Pass True if the administrator can add new administrators with a subset of their own privileges or demote administrators that they have promoted, directly or indirectly (promoted by administrators that were appointed by him)
- * @param canChangeInfo Pass True if the administrator can change chat title, photo and other settings
+ * @param canChangeInfo Pass True if the administrator can change the chat title, photo and other settings
  * @param canInviteUsers Pass True if the administrator can invite new users to the chat
  * @param canPostStories Pass True if the administrator can post stories to the chat
  * @param canEditStories Pass True if the administrator can edit stories posted by other users, post stories to the chat page, pin chat stories, and access the chat's story archive

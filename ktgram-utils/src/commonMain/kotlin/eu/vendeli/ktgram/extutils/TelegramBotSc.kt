@@ -1108,6 +1108,8 @@ public suspend inline fun TelegramBot.setMyDefaultAdministratorRights(rights: Ch
 
 public suspend inline fun TelegramBot.savePreparedKeyboardButton(userId: Long, button: KeyboardButton): Unit = eu.vendeli.tgbot.api.botactions.savePreparedKeyboardButton(userId, button).send(this)
 
+public suspend inline fun TelegramBot.setMySettings(): Unit = eu.vendeli.tgbot.api.botactions.setMySettings().send(this)
+
 public suspend inline fun TelegramBot.getWebhookInfo(): Unit = eu.vendeli.tgbot.api.botactions.getWebhookInfo().send(this)
 
 public suspend inline fun TelegramBot.close(): Unit = eu.vendeli.tgbot.api.botactions.close().send(this)

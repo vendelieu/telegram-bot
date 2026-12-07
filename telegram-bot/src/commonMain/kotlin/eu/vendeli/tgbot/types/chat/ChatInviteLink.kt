@@ -17,7 +17,7 @@ import kotlin.time.Duration
  * @property isPrimary True, if the link is primary
  * @property isRevoked True, if the link is revoked
  * @property name Optional. Invite link name
- * @property expireDate Optional. Point in time (Unix timestamp) when the link will expire or has been expired
+ * @property expireDate Optional. Point in time (Unix timestamp) when the link will expire or has expired
  * @property memberLimit Optional. The maximum number of users that can be members of the chat simultaneously after joining the chat via this invite link; 1-99999
  * @property pendingJoinRequestCount Optional. Number of pending join requests created using this link
  * @property subscriptionPeriod Optional. The number of seconds the subscription will be active for before the next payment

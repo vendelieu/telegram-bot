@@ -179,6 +179,23 @@ open annotation class eu.vendeli.tgbot.utils.builders/RichTextDsl : kotlin/Annot
     constructor <init>() // eu.vendeli.tgbot.utils.builders/RichTextDsl.<init>|<init>(){}[0]
 }
 
+final enum class eu.vendeli.tgbot.types.bot/CallbackQueryMode : kotlin/Enum<eu.vendeli.tgbot.types.bot/CallbackQueryMode> { // eu.vendeli.tgbot.types.bot/CallbackQueryMode|null[0]
+    enum entry Auto // eu.vendeli.tgbot.types.bot/CallbackQueryMode.Auto|null[0]
+    enum entry Default // eu.vendeli.tgbot.types.bot/CallbackQueryMode.Default|null[0]
+    enum entry Inline // eu.vendeli.tgbot.types.bot/CallbackQueryMode.Inline|null[0]
+
+    final val entries // eu.vendeli.tgbot.types.bot/CallbackQueryMode.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<eu.vendeli.tgbot.types.bot/CallbackQueryMode> // eu.vendeli.tgbot.types.bot/CallbackQueryMode.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): eu.vendeli.tgbot.types.bot/CallbackQueryMode // eu.vendeli.tgbot.types.bot/CallbackQueryMode.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<eu.vendeli.tgbot.types.bot/CallbackQueryMode> // eu.vendeli.tgbot.types.bot/CallbackQueryMode.values|values#static(){}[0]
+
+    final object Companion : kotlinx.serialization.internal/SerializerFactory { // eu.vendeli.tgbot.types.bot/CallbackQueryMode.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<eu.vendeli.tgbot.types.bot/CallbackQueryMode> // eu.vendeli.tgbot.types.bot/CallbackQueryMode.Companion.serializer|serializer(){}[0]
+        final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // eu.vendeli.tgbot.types.bot/CallbackQueryMode.Companion.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+    }
+}
+
 final enum class eu.vendeli.tgbot.types.bot/SubscriptionState : kotlin/Enum<eu.vendeli.tgbot.types.bot/SubscriptionState> { // eu.vendeli.tgbot.types.bot/SubscriptionState|null[0]
     enum entry Active // eu.vendeli.tgbot.types.bot/SubscriptionState.Active|null[0]
     enum entry Canceled // eu.vendeli.tgbot.types.bot/SubscriptionState.Canceled|null[0]
@@ -1486,7 +1503,7 @@ final class eu.vendeli.tgbot.api.botactions/GetManagedBotTokenAction : eu.vendel
     constructor <init>(kotlin/Long) // eu.vendeli.tgbot.api.botactions/GetManagedBotTokenAction.<init>|<init>(kotlin.Long){}[0]
 }
 
-final class eu.vendeli.tgbot.api.botactions/GetMeAction : eu.vendeli.tgbot.interfaces.action/SimpleAction<eu.vendeli.tgbot.types/User> { // eu.vendeli.tgbot.api.botactions/GetMeAction|null[0]
+final class eu.vendeli.tgbot.api.botactions/GetMeAction : eu.vendeli.tgbot.interfaces.action/SimpleAction<eu.vendeli.tgbot.types.bot/BotFullInfo> { // eu.vendeli.tgbot.api.botactions/GetMeAction|null[0]
     constructor <init>() // eu.vendeli.tgbot.api.botactions/GetMeAction.<init>|<init>(){}[0]
 }
 
@@ -1564,6 +1581,10 @@ final class eu.vendeli.tgbot.api.botactions/SetMyNameAction : eu.vendeli.tgbot.i
 
 final class eu.vendeli.tgbot.api.botactions/SetMyProfilePhotoAction : eu.vendeli.tgbot.interfaces.action/SimpleAction<kotlin/Boolean> { // eu.vendeli.tgbot.api.botactions/SetMyProfilePhotoAction|null[0]
     constructor <init>(eu.vendeli.tgbot.types.media/InputProfilePhoto) // eu.vendeli.tgbot.api.botactions/SetMyProfilePhotoAction.<init>|<init>(eu.vendeli.tgbot.types.media.InputProfilePhoto){}[0]
+}
+
+final class eu.vendeli.tgbot.api.botactions/SetMySettingsAction : eu.vendeli.tgbot.interfaces.action/SimpleAction<kotlin/Boolean>, eu.vendeli.tgbot.interfaces.features/OptionsFeature<eu.vendeli.tgbot.api.botactions/SetMySettingsAction, eu.vendeli.tgbot.types.options/SetMySettingsOptions> { // eu.vendeli.tgbot.api.botactions/SetMySettingsAction|null[0]
+    constructor <init>() // eu.vendeli.tgbot.api.botactions/SetMySettingsAction.<init>|<init>(){}[0]
 }
 
 final class eu.vendeli.tgbot.api.botactions/SetMyShortDescriptionAction : eu.vendeli.tgbot.interfaces.action/SimpleAction<kotlin/Boolean> { // eu.vendeli.tgbot.api.botactions/SetMyShortDescriptionAction|null[0]
@@ -2628,6 +2649,85 @@ final class eu.vendeli.tgbot.types.bot/BotDescription { // eu.vendeli.tgbot.type
 
     final object Companion { // eu.vendeli.tgbot.types.bot/BotDescription.Companion|null[0]
         final fun serializer(): kotlinx.serialization/KSerializer<eu.vendeli.tgbot.types.bot/BotDescription> // eu.vendeli.tgbot.types.bot/BotDescription.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class eu.vendeli.tgbot.types.bot/BotFullInfo : eu.vendeli.tgbot.types.component/IdLong { // eu.vendeli.tgbot.types.bot/BotFullInfo|null[0]
+    constructor <init>(kotlin/Long, kotlin/Boolean, kotlin/String, kotlin/String? = ..., kotlin.collections/List<kotlin/String>? = ..., kotlin/Boolean, kotlin/Boolean, kotlin/Boolean, kotlin/Boolean, kotlin/String? = ..., kotlin/Boolean, kotlin/Boolean, kotlin/Boolean, kotlin/Boolean, kotlin/Boolean, kotlin/Boolean, kotlin/Boolean, kotlin/Boolean) // eu.vendeli.tgbot.types.bot/BotFullInfo.<init>|<init>(kotlin.Long;kotlin.Boolean;kotlin.String;kotlin.String?;kotlin.collections.List<kotlin.String>?;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.String?;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean){}[0]
+
+    final val activeUsernames // eu.vendeli.tgbot.types.bot/BotFullInfo.activeUsernames|{}activeUsernames[0]
+        final fun <get-activeUsernames>(): kotlin.collections/List<kotlin/String>? // eu.vendeli.tgbot.types.bot/BotFullInfo.activeUsernames.<get-activeUsernames>|<get-activeUsernames>(){}[0]
+    final val allowsUsersToCreateTopics // eu.vendeli.tgbot.types.bot/BotFullInfo.allowsUsersToCreateTopics|{}allowsUsersToCreateTopics[0]
+        final fun <get-allowsUsersToCreateTopics>(): kotlin/Boolean // eu.vendeli.tgbot.types.bot/BotFullInfo.allowsUsersToCreateTopics.<get-allowsUsersToCreateTopics>|<get-allowsUsersToCreateTopics>(){}[0]
+    final val canConnectToBusiness // eu.vendeli.tgbot.types.bot/BotFullInfo.canConnectToBusiness|{}canConnectToBusiness[0]
+        final fun <get-canConnectToBusiness>(): kotlin/Boolean // eu.vendeli.tgbot.types.bot/BotFullInfo.canConnectToBusiness.<get-canConnectToBusiness>|<get-canConnectToBusiness>(){}[0]
+    final val canJoinGroups // eu.vendeli.tgbot.types.bot/BotFullInfo.canJoinGroups|{}canJoinGroups[0]
+        final fun <get-canJoinGroups>(): kotlin/Boolean // eu.vendeli.tgbot.types.bot/BotFullInfo.canJoinGroups.<get-canJoinGroups>|<get-canJoinGroups>(){}[0]
+    final val canManageBots // eu.vendeli.tgbot.types.bot/BotFullInfo.canManageBots|{}canManageBots[0]
+        final fun <get-canManageBots>(): kotlin/Boolean // eu.vendeli.tgbot.types.bot/BotFullInfo.canManageBots.<get-canManageBots>|<get-canManageBots>(){}[0]
+    final val canReadAllGroupMessages // eu.vendeli.tgbot.types.bot/BotFullInfo.canReadAllGroupMessages|{}canReadAllGroupMessages[0]
+        final fun <get-canReadAllGroupMessages>(): kotlin/Boolean // eu.vendeli.tgbot.types.bot/BotFullInfo.canReadAllGroupMessages.<get-canReadAllGroupMessages>|<get-canReadAllGroupMessages>(){}[0]
+    final val firstName // eu.vendeli.tgbot.types.bot/BotFullInfo.firstName|{}firstName[0]
+        final fun <get-firstName>(): kotlin/String // eu.vendeli.tgbot.types.bot/BotFullInfo.firstName.<get-firstName>|<get-firstName>(){}[0]
+    final val hasMainWebApp // eu.vendeli.tgbot.types.bot/BotFullInfo.hasMainWebApp|{}hasMainWebApp[0]
+        final fun <get-hasMainWebApp>(): kotlin/Boolean // eu.vendeli.tgbot.types.bot/BotFullInfo.hasMainWebApp.<get-hasMainWebApp>|<get-hasMainWebApp>(){}[0]
+    final val hasTopicSidebar // eu.vendeli.tgbot.types.bot/BotFullInfo.hasTopicSidebar|{}hasTopicSidebar[0]
+        final fun <get-hasTopicSidebar>(): kotlin/Boolean // eu.vendeli.tgbot.types.bot/BotFullInfo.hasTopicSidebar.<get-hasTopicSidebar>|<get-hasTopicSidebar>(){}[0]
+    final val hasTopicsEnabled // eu.vendeli.tgbot.types.bot/BotFullInfo.hasTopicsEnabled|{}hasTopicsEnabled[0]
+        final fun <get-hasTopicsEnabled>(): kotlin/Boolean // eu.vendeli.tgbot.types.bot/BotFullInfo.hasTopicsEnabled.<get-hasTopicsEnabled>|<get-hasTopicsEnabled>(){}[0]
+    final val id // eu.vendeli.tgbot.types.bot/BotFullInfo.id|{}id[0]
+        final fun <get-id>(): kotlin/Long // eu.vendeli.tgbot.types.bot/BotFullInfo.id.<get-id>|<get-id>(){}[0]
+    final val inlineQueryPlaceholder // eu.vendeli.tgbot.types.bot/BotFullInfo.inlineQueryPlaceholder|{}inlineQueryPlaceholder[0]
+        final fun <get-inlineQueryPlaceholder>(): kotlin/String? // eu.vendeli.tgbot.types.bot/BotFullInfo.inlineQueryPlaceholder.<get-inlineQueryPlaceholder>|<get-inlineQueryPlaceholder>(){}[0]
+    final val isBot // eu.vendeli.tgbot.types.bot/BotFullInfo.isBot|{}isBot[0]
+        final fun <get-isBot>(): kotlin/Boolean // eu.vendeli.tgbot.types.bot/BotFullInfo.isBot.<get-isBot>|<get-isBot>(){}[0]
+    final val needsInlineQueryLocation // eu.vendeli.tgbot.types.bot/BotFullInfo.needsInlineQueryLocation|{}needsInlineQueryLocation[0]
+        final fun <get-needsInlineQueryLocation>(): kotlin/Boolean // eu.vendeli.tgbot.types.bot/BotFullInfo.needsInlineQueryLocation.<get-needsInlineQueryLocation>|<get-needsInlineQueryLocation>(){}[0]
+    final val supportsGuestQueries // eu.vendeli.tgbot.types.bot/BotFullInfo.supportsGuestQueries|{}supportsGuestQueries[0]
+        final fun <get-supportsGuestQueries>(): kotlin/Boolean // eu.vendeli.tgbot.types.bot/BotFullInfo.supportsGuestQueries.<get-supportsGuestQueries>|<get-supportsGuestQueries>(){}[0]
+    final val supportsInlineQueries // eu.vendeli.tgbot.types.bot/BotFullInfo.supportsInlineQueries|{}supportsInlineQueries[0]
+        final fun <get-supportsInlineQueries>(): kotlin/Boolean // eu.vendeli.tgbot.types.bot/BotFullInfo.supportsInlineQueries.<get-supportsInlineQueries>|<get-supportsInlineQueries>(){}[0]
+    final val supportsJoinRequestQueries // eu.vendeli.tgbot.types.bot/BotFullInfo.supportsJoinRequestQueries|{}supportsJoinRequestQueries[0]
+        final fun <get-supportsJoinRequestQueries>(): kotlin/Boolean // eu.vendeli.tgbot.types.bot/BotFullInfo.supportsJoinRequestQueries.<get-supportsJoinRequestQueries>|<get-supportsJoinRequestQueries>(){}[0]
+    final val username // eu.vendeli.tgbot.types.bot/BotFullInfo.username|{}username[0]
+        final fun <get-username>(): kotlin/String? // eu.vendeli.tgbot.types.bot/BotFullInfo.username.<get-username>|<get-username>(){}[0]
+
+    final fun component1(): kotlin/Long // eu.vendeli.tgbot.types.bot/BotFullInfo.component1|component1(){}[0]
+    final fun component10(): kotlin/String? // eu.vendeli.tgbot.types.bot/BotFullInfo.component10|component10(){}[0]
+    final fun component11(): kotlin/Boolean // eu.vendeli.tgbot.types.bot/BotFullInfo.component11|component11(){}[0]
+    final fun component12(): kotlin/Boolean // eu.vendeli.tgbot.types.bot/BotFullInfo.component12|component12(){}[0]
+    final fun component13(): kotlin/Boolean // eu.vendeli.tgbot.types.bot/BotFullInfo.component13|component13(){}[0]
+    final fun component14(): kotlin/Boolean // eu.vendeli.tgbot.types.bot/BotFullInfo.component14|component14(){}[0]
+    final fun component15(): kotlin/Boolean // eu.vendeli.tgbot.types.bot/BotFullInfo.component15|component15(){}[0]
+    final fun component16(): kotlin/Boolean // eu.vendeli.tgbot.types.bot/BotFullInfo.component16|component16(){}[0]
+    final fun component17(): kotlin/Boolean // eu.vendeli.tgbot.types.bot/BotFullInfo.component17|component17(){}[0]
+    final fun component18(): kotlin/Boolean // eu.vendeli.tgbot.types.bot/BotFullInfo.component18|component18(){}[0]
+    final fun component2(): kotlin/Boolean // eu.vendeli.tgbot.types.bot/BotFullInfo.component2|component2(){}[0]
+    final fun component3(): kotlin/String // eu.vendeli.tgbot.types.bot/BotFullInfo.component3|component3(){}[0]
+    final fun component4(): kotlin/String? // eu.vendeli.tgbot.types.bot/BotFullInfo.component4|component4(){}[0]
+    final fun component5(): kotlin.collections/List<kotlin/String>? // eu.vendeli.tgbot.types.bot/BotFullInfo.component5|component5(){}[0]
+    final fun component6(): kotlin/Boolean // eu.vendeli.tgbot.types.bot/BotFullInfo.component6|component6(){}[0]
+    final fun component7(): kotlin/Boolean // eu.vendeli.tgbot.types.bot/BotFullInfo.component7|component7(){}[0]
+    final fun component8(): kotlin/Boolean // eu.vendeli.tgbot.types.bot/BotFullInfo.component8|component8(){}[0]
+    final fun component9(): kotlin/Boolean // eu.vendeli.tgbot.types.bot/BotFullInfo.component9|component9(){}[0]
+    final fun copy(kotlin/Long = ..., kotlin/Boolean = ..., kotlin/String = ..., kotlin/String? = ..., kotlin.collections/List<kotlin/String>? = ..., kotlin/Boolean = ..., kotlin/Boolean = ..., kotlin/Boolean = ..., kotlin/Boolean = ..., kotlin/String? = ..., kotlin/Boolean = ..., kotlin/Boolean = ..., kotlin/Boolean = ..., kotlin/Boolean = ..., kotlin/Boolean = ..., kotlin/Boolean = ..., kotlin/Boolean = ..., kotlin/Boolean = ...): eu.vendeli.tgbot.types.bot/BotFullInfo // eu.vendeli.tgbot.types.bot/BotFullInfo.copy|copy(kotlin.Long;kotlin.Boolean;kotlin.String;kotlin.String?;kotlin.collections.List<kotlin.String>?;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.String?;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // eu.vendeli.tgbot.types.bot/BotFullInfo.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // eu.vendeli.tgbot.types.bot/BotFullInfo.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // eu.vendeli.tgbot.types.bot/BotFullInfo.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<eu.vendeli.tgbot.types.bot/BotFullInfo> { // eu.vendeli.tgbot.types.bot/BotFullInfo.$serializer|null[0]
+        final val descriptor // eu.vendeli.tgbot.types.bot/BotFullInfo.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // eu.vendeli.tgbot.types.bot/BotFullInfo.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // eu.vendeli.tgbot.types.bot/BotFullInfo.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): eu.vendeli.tgbot.types.bot/BotFullInfo // eu.vendeli.tgbot.types.bot/BotFullInfo.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, eu.vendeli.tgbot.types.bot/BotFullInfo) // eu.vendeli.tgbot.types.bot/BotFullInfo.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;eu.vendeli.tgbot.types.bot.BotFullInfo){}[0]
+    }
+
+    final object Companion { // eu.vendeli.tgbot.types.bot/BotFullInfo.Companion|null[0]
+        final val $childSerializers // eu.vendeli.tgbot.types.bot/BotFullInfo.Companion.$childSerializers|{}$childSerializers[0]
+
+        final fun serializer(): kotlinx.serialization/KSerializer<eu.vendeli.tgbot.types.bot/BotFullInfo> // eu.vendeli.tgbot.types.bot/BotFullInfo.Companion.serializer|serializer(){}[0]
     }
 }
 
@@ -12449,6 +12549,91 @@ final class eu.vendeli.tgbot.types.options/SetGameScoreOptions : eu.vendeli.tgbo
     }
 }
 
+final class eu.vendeli.tgbot.types.options/SetMySettingsOptions : eu.vendeli.tgbot.types.options/Options { // eu.vendeli.tgbot.types.options/SetMySettingsOptions|null[0]
+    constructor <init>(kotlin/Boolean? = ..., kotlin/String? = ..., kotlin/Boolean? = ..., kotlin/Int? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., eu.vendeli.tgbot.types.bot/CallbackQueryMode? = ...) // eu.vendeli.tgbot.types.options/SetMySettingsOptions.<init>|<init>(kotlin.Boolean?;kotlin.String?;kotlin.Boolean?;kotlin.Int?;kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;eu.vendeli.tgbot.types.bot.CallbackQueryMode?){}[0]
+
+    final var allowsUsersToCreateTopics // eu.vendeli.tgbot.types.options/SetMySettingsOptions.allowsUsersToCreateTopics|{}allowsUsersToCreateTopics[0]
+        final fun <get-allowsUsersToCreateTopics>(): kotlin/Boolean? // eu.vendeli.tgbot.types.options/SetMySettingsOptions.allowsUsersToCreateTopics.<get-allowsUsersToCreateTopics>|<get-allowsUsersToCreateTopics>(){}[0]
+        final fun <set-allowsUsersToCreateTopics>(kotlin/Boolean?) // eu.vendeli.tgbot.types.options/SetMySettingsOptions.allowsUsersToCreateTopics.<set-allowsUsersToCreateTopics>|<set-allowsUsersToCreateTopics>(kotlin.Boolean?){}[0]
+    final var callbackQueryMode // eu.vendeli.tgbot.types.options/SetMySettingsOptions.callbackQueryMode|{}callbackQueryMode[0]
+        final fun <get-callbackQueryMode>(): eu.vendeli.tgbot.types.bot/CallbackQueryMode? // eu.vendeli.tgbot.types.options/SetMySettingsOptions.callbackQueryMode.<get-callbackQueryMode>|<get-callbackQueryMode>(){}[0]
+        final fun <set-callbackQueryMode>(eu.vendeli.tgbot.types.bot/CallbackQueryMode?) // eu.vendeli.tgbot.types.options/SetMySettingsOptions.callbackQueryMode.<set-callbackQueryMode>|<set-callbackQueryMode>(eu.vendeli.tgbot.types.bot.CallbackQueryMode?){}[0]
+    final var canCommunicateWithBots // eu.vendeli.tgbot.types.options/SetMySettingsOptions.canCommunicateWithBots|{}canCommunicateWithBots[0]
+        final fun <get-canCommunicateWithBots>(): kotlin/Boolean? // eu.vendeli.tgbot.types.options/SetMySettingsOptions.canCommunicateWithBots.<get-canCommunicateWithBots>|<get-canCommunicateWithBots>(){}[0]
+        final fun <set-canCommunicateWithBots>(kotlin/Boolean?) // eu.vendeli.tgbot.types.options/SetMySettingsOptions.canCommunicateWithBots.<set-canCommunicateWithBots>|<set-canCommunicateWithBots>(kotlin.Boolean?){}[0]
+    final var canConnectToBusiness // eu.vendeli.tgbot.types.options/SetMySettingsOptions.canConnectToBusiness|{}canConnectToBusiness[0]
+        final fun <get-canConnectToBusiness>(): kotlin/Boolean? // eu.vendeli.tgbot.types.options/SetMySettingsOptions.canConnectToBusiness.<get-canConnectToBusiness>|<get-canConnectToBusiness>(){}[0]
+        final fun <set-canConnectToBusiness>(kotlin/Boolean?) // eu.vendeli.tgbot.types.options/SetMySettingsOptions.canConnectToBusiness.<set-canConnectToBusiness>|<set-canConnectToBusiness>(kotlin.Boolean?){}[0]
+    final var canJoinGroups // eu.vendeli.tgbot.types.options/SetMySettingsOptions.canJoinGroups|{}canJoinGroups[0]
+        final fun <get-canJoinGroups>(): kotlin/Boolean? // eu.vendeli.tgbot.types.options/SetMySettingsOptions.canJoinGroups.<get-canJoinGroups>|<get-canJoinGroups>(){}[0]
+        final fun <set-canJoinGroups>(kotlin/Boolean?) // eu.vendeli.tgbot.types.options/SetMySettingsOptions.canJoinGroups.<set-canJoinGroups>|<set-canJoinGroups>(kotlin.Boolean?){}[0]
+    final var canManageBots // eu.vendeli.tgbot.types.options/SetMySettingsOptions.canManageBots|{}canManageBots[0]
+        final fun <get-canManageBots>(): kotlin/Boolean? // eu.vendeli.tgbot.types.options/SetMySettingsOptions.canManageBots.<get-canManageBots>|<get-canManageBots>(){}[0]
+        final fun <set-canManageBots>(kotlin/Boolean?) // eu.vendeli.tgbot.types.options/SetMySettingsOptions.canManageBots.<set-canManageBots>|<set-canManageBots>(kotlin.Boolean?){}[0]
+    final var canReadAllGroupMessages // eu.vendeli.tgbot.types.options/SetMySettingsOptions.canReadAllGroupMessages|{}canReadAllGroupMessages[0]
+        final fun <get-canReadAllGroupMessages>(): kotlin/Boolean? // eu.vendeli.tgbot.types.options/SetMySettingsOptions.canReadAllGroupMessages.<get-canReadAllGroupMessages>|<get-canReadAllGroupMessages>(){}[0]
+        final fun <set-canReadAllGroupMessages>(kotlin/Boolean?) // eu.vendeli.tgbot.types.options/SetMySettingsOptions.canReadAllGroupMessages.<set-canReadAllGroupMessages>|<set-canReadAllGroupMessages>(kotlin.Boolean?){}[0]
+    final var hasTopicSidebar // eu.vendeli.tgbot.types.options/SetMySettingsOptions.hasTopicSidebar|{}hasTopicSidebar[0]
+        final fun <get-hasTopicSidebar>(): kotlin/Boolean? // eu.vendeli.tgbot.types.options/SetMySettingsOptions.hasTopicSidebar.<get-hasTopicSidebar>|<get-hasTopicSidebar>(){}[0]
+        final fun <set-hasTopicSidebar>(kotlin/Boolean?) // eu.vendeli.tgbot.types.options/SetMySettingsOptions.hasTopicSidebar.<set-hasTopicSidebar>|<set-hasTopicSidebar>(kotlin.Boolean?){}[0]
+    final var hasTopicsEnabled // eu.vendeli.tgbot.types.options/SetMySettingsOptions.hasTopicsEnabled|{}hasTopicsEnabled[0]
+        final fun <get-hasTopicsEnabled>(): kotlin/Boolean? // eu.vendeli.tgbot.types.options/SetMySettingsOptions.hasTopicsEnabled.<get-hasTopicsEnabled>|<get-hasTopicsEnabled>(){}[0]
+        final fun <set-hasTopicsEnabled>(kotlin/Boolean?) // eu.vendeli.tgbot.types.options/SetMySettingsOptions.hasTopicsEnabled.<set-hasTopicsEnabled>|<set-hasTopicsEnabled>(kotlin.Boolean?){}[0]
+    final var inlineFeedbackShareDenominator // eu.vendeli.tgbot.types.options/SetMySettingsOptions.inlineFeedbackShareDenominator|{}inlineFeedbackShareDenominator[0]
+        final fun <get-inlineFeedbackShareDenominator>(): kotlin/Int? // eu.vendeli.tgbot.types.options/SetMySettingsOptions.inlineFeedbackShareDenominator.<get-inlineFeedbackShareDenominator>|<get-inlineFeedbackShareDenominator>(){}[0]
+        final fun <set-inlineFeedbackShareDenominator>(kotlin/Int?) // eu.vendeli.tgbot.types.options/SetMySettingsOptions.inlineFeedbackShareDenominator.<set-inlineFeedbackShareDenominator>|<set-inlineFeedbackShareDenominator>(kotlin.Int?){}[0]
+    final var inlineQueryPlaceholder // eu.vendeli.tgbot.types.options/SetMySettingsOptions.inlineQueryPlaceholder|{}inlineQueryPlaceholder[0]
+        final fun <get-inlineQueryPlaceholder>(): kotlin/String? // eu.vendeli.tgbot.types.options/SetMySettingsOptions.inlineQueryPlaceholder.<get-inlineQueryPlaceholder>|<get-inlineQueryPlaceholder>(){}[0]
+        final fun <set-inlineQueryPlaceholder>(kotlin/String?) // eu.vendeli.tgbot.types.options/SetMySettingsOptions.inlineQueryPlaceholder.<set-inlineQueryPlaceholder>|<set-inlineQueryPlaceholder>(kotlin.String?){}[0]
+    final var needsInlineQueryLocation // eu.vendeli.tgbot.types.options/SetMySettingsOptions.needsInlineQueryLocation|{}needsInlineQueryLocation[0]
+        final fun <get-needsInlineQueryLocation>(): kotlin/Boolean? // eu.vendeli.tgbot.types.options/SetMySettingsOptions.needsInlineQueryLocation.<get-needsInlineQueryLocation>|<get-needsInlineQueryLocation>(){}[0]
+        final fun <set-needsInlineQueryLocation>(kotlin/Boolean?) // eu.vendeli.tgbot.types.options/SetMySettingsOptions.needsInlineQueryLocation.<set-needsInlineQueryLocation>|<set-needsInlineQueryLocation>(kotlin.Boolean?){}[0]
+    final var supportsGuestQueries // eu.vendeli.tgbot.types.options/SetMySettingsOptions.supportsGuestQueries|{}supportsGuestQueries[0]
+        final fun <get-supportsGuestQueries>(): kotlin/Boolean? // eu.vendeli.tgbot.types.options/SetMySettingsOptions.supportsGuestQueries.<get-supportsGuestQueries>|<get-supportsGuestQueries>(){}[0]
+        final fun <set-supportsGuestQueries>(kotlin/Boolean?) // eu.vendeli.tgbot.types.options/SetMySettingsOptions.supportsGuestQueries.<set-supportsGuestQueries>|<set-supportsGuestQueries>(kotlin.Boolean?){}[0]
+    final var supportsInlineQueries // eu.vendeli.tgbot.types.options/SetMySettingsOptions.supportsInlineQueries|{}supportsInlineQueries[0]
+        final fun <get-supportsInlineQueries>(): kotlin/Boolean? // eu.vendeli.tgbot.types.options/SetMySettingsOptions.supportsInlineQueries.<get-supportsInlineQueries>|<get-supportsInlineQueries>(){}[0]
+        final fun <set-supportsInlineQueries>(kotlin/Boolean?) // eu.vendeli.tgbot.types.options/SetMySettingsOptions.supportsInlineQueries.<set-supportsInlineQueries>|<set-supportsInlineQueries>(kotlin.Boolean?){}[0]
+    final var supportsJoinRequestQueries // eu.vendeli.tgbot.types.options/SetMySettingsOptions.supportsJoinRequestQueries|{}supportsJoinRequestQueries[0]
+        final fun <get-supportsJoinRequestQueries>(): kotlin/Boolean? // eu.vendeli.tgbot.types.options/SetMySettingsOptions.supportsJoinRequestQueries.<get-supportsJoinRequestQueries>|<get-supportsJoinRequestQueries>(){}[0]
+        final fun <set-supportsJoinRequestQueries>(kotlin/Boolean?) // eu.vendeli.tgbot.types.options/SetMySettingsOptions.supportsJoinRequestQueries.<set-supportsJoinRequestQueries>|<set-supportsJoinRequestQueries>(kotlin.Boolean?){}[0]
+
+    final fun component1(): kotlin/Boolean? // eu.vendeli.tgbot.types.options/SetMySettingsOptions.component1|component1(){}[0]
+    final fun component10(): kotlin/Boolean? // eu.vendeli.tgbot.types.options/SetMySettingsOptions.component10|component10(){}[0]
+    final fun component11(): kotlin/Boolean? // eu.vendeli.tgbot.types.options/SetMySettingsOptions.component11|component11(){}[0]
+    final fun component12(): kotlin/Boolean? // eu.vendeli.tgbot.types.options/SetMySettingsOptions.component12|component12(){}[0]
+    final fun component13(): kotlin/Boolean? // eu.vendeli.tgbot.types.options/SetMySettingsOptions.component13|component13(){}[0]
+    final fun component14(): kotlin/Boolean? // eu.vendeli.tgbot.types.options/SetMySettingsOptions.component14|component14(){}[0]
+    final fun component15(): eu.vendeli.tgbot.types.bot/CallbackQueryMode? // eu.vendeli.tgbot.types.options/SetMySettingsOptions.component15|component15(){}[0]
+    final fun component2(): kotlin/String? // eu.vendeli.tgbot.types.options/SetMySettingsOptions.component2|component2(){}[0]
+    final fun component3(): kotlin/Boolean? // eu.vendeli.tgbot.types.options/SetMySettingsOptions.component3|component3(){}[0]
+    final fun component4(): kotlin/Int? // eu.vendeli.tgbot.types.options/SetMySettingsOptions.component4|component4(){}[0]
+    final fun component5(): kotlin/Boolean? // eu.vendeli.tgbot.types.options/SetMySettingsOptions.component5|component5(){}[0]
+    final fun component6(): kotlin/Boolean? // eu.vendeli.tgbot.types.options/SetMySettingsOptions.component6|component6(){}[0]
+    final fun component7(): kotlin/Boolean? // eu.vendeli.tgbot.types.options/SetMySettingsOptions.component7|component7(){}[0]
+    final fun component8(): kotlin/Boolean? // eu.vendeli.tgbot.types.options/SetMySettingsOptions.component8|component8(){}[0]
+    final fun component9(): kotlin/Boolean? // eu.vendeli.tgbot.types.options/SetMySettingsOptions.component9|component9(){}[0]
+    final fun copy(kotlin/Boolean? = ..., kotlin/String? = ..., kotlin/Boolean? = ..., kotlin/Int? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., eu.vendeli.tgbot.types.bot/CallbackQueryMode? = ...): eu.vendeli.tgbot.types.options/SetMySettingsOptions // eu.vendeli.tgbot.types.options/SetMySettingsOptions.copy|copy(kotlin.Boolean?;kotlin.String?;kotlin.Boolean?;kotlin.Int?;kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;eu.vendeli.tgbot.types.bot.CallbackQueryMode?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // eu.vendeli.tgbot.types.options/SetMySettingsOptions.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // eu.vendeli.tgbot.types.options/SetMySettingsOptions.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // eu.vendeli.tgbot.types.options/SetMySettingsOptions.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<eu.vendeli.tgbot.types.options/SetMySettingsOptions> { // eu.vendeli.tgbot.types.options/SetMySettingsOptions.$serializer|null[0]
+        final val descriptor // eu.vendeli.tgbot.types.options/SetMySettingsOptions.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // eu.vendeli.tgbot.types.options/SetMySettingsOptions.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // eu.vendeli.tgbot.types.options/SetMySettingsOptions.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): eu.vendeli.tgbot.types.options/SetMySettingsOptions // eu.vendeli.tgbot.types.options/SetMySettingsOptions.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, eu.vendeli.tgbot.types.options/SetMySettingsOptions) // eu.vendeli.tgbot.types.options/SetMySettingsOptions.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;eu.vendeli.tgbot.types.options.SetMySettingsOptions){}[0]
+    }
+
+    final object Companion { // eu.vendeli.tgbot.types.options/SetMySettingsOptions.Companion|null[0]
+        final val $childSerializers // eu.vendeli.tgbot.types.options/SetMySettingsOptions.Companion.$childSerializers|{}$childSerializers[0]
+
+        final fun serializer(): kotlinx.serialization/KSerializer<eu.vendeli.tgbot.types.options/SetMySettingsOptions> // eu.vendeli.tgbot.types.options/SetMySettingsOptions.Companion.serializer|serializer(){}[0]
+    }
+}
+
 final class eu.vendeli.tgbot.types.options/SetWebhookOptions : eu.vendeli.tgbot.types.options/Options { // eu.vendeli.tgbot.types.options/SetWebhookOptions|null[0]
     constructor <init>(eu.vendeli.tgbot.types.component/InputFile? = ..., kotlin/String? = ..., kotlin/Int? = ..., kotlin.collections/List<eu.vendeli.tgbot.types.component/UpdateType>? = ..., kotlin/Boolean? = ..., kotlin/String? = ...) // eu.vendeli.tgbot.types.options/SetWebhookOptions.<init>|<init>(eu.vendeli.tgbot.types.component.InputFile?;kotlin.String?;kotlin.Int?;kotlin.collections.List<eu.vendeli.tgbot.types.component.UpdateType>?;kotlin.Boolean?;kotlin.String?){}[0]
 
@@ -14538,19 +14723,22 @@ final class eu.vendeli.tgbot.types.webapp/SentWebAppMessage { // eu.vendeli.tgbo
 }
 
 final class eu.vendeli.tgbot.types.webapp/WriteAccessAllowed { // eu.vendeli.tgbot.types.webapp/WriteAccessAllowed|null[0]
-    constructor <init>(kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/String? = ...) // eu.vendeli.tgbot.types.webapp/WriteAccessAllowed.<init>|<init>(kotlin.Boolean?;kotlin.Boolean?;kotlin.String?){}[0]
+    constructor <init>(kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/String? = ..., eu.vendeli.tgbot.types/User? = ...) // eu.vendeli.tgbot.types.webapp/WriteAccessAllowed.<init>|<init>(kotlin.Boolean?;kotlin.Boolean?;kotlin.String?;eu.vendeli.tgbot.types.User?){}[0]
 
     final val fromAttachmentMenu // eu.vendeli.tgbot.types.webapp/WriteAccessAllowed.fromAttachmentMenu|{}fromAttachmentMenu[0]
         final fun <get-fromAttachmentMenu>(): kotlin/Boolean? // eu.vendeli.tgbot.types.webapp/WriteAccessAllowed.fromAttachmentMenu.<get-fromAttachmentMenu>|<get-fromAttachmentMenu>(){}[0]
     final val fromRequest // eu.vendeli.tgbot.types.webapp/WriteAccessAllowed.fromRequest|{}fromRequest[0]
         final fun <get-fromRequest>(): kotlin/Boolean? // eu.vendeli.tgbot.types.webapp/WriteAccessAllowed.fromRequest.<get-fromRequest>|<get-fromRequest>(){}[0]
+    final val inviter // eu.vendeli.tgbot.types.webapp/WriteAccessAllowed.inviter|{}inviter[0]
+        final fun <get-inviter>(): eu.vendeli.tgbot.types/User? // eu.vendeli.tgbot.types.webapp/WriteAccessAllowed.inviter.<get-inviter>|<get-inviter>(){}[0]
     final val webAppName // eu.vendeli.tgbot.types.webapp/WriteAccessAllowed.webAppName|{}webAppName[0]
         final fun <get-webAppName>(): kotlin/String? // eu.vendeli.tgbot.types.webapp/WriteAccessAllowed.webAppName.<get-webAppName>|<get-webAppName>(){}[0]
 
     final fun component1(): kotlin/Boolean? // eu.vendeli.tgbot.types.webapp/WriteAccessAllowed.component1|component1(){}[0]
     final fun component2(): kotlin/Boolean? // eu.vendeli.tgbot.types.webapp/WriteAccessAllowed.component2|component2(){}[0]
     final fun component3(): kotlin/String? // eu.vendeli.tgbot.types.webapp/WriteAccessAllowed.component3|component3(){}[0]
-    final fun copy(kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/String? = ...): eu.vendeli.tgbot.types.webapp/WriteAccessAllowed // eu.vendeli.tgbot.types.webapp/WriteAccessAllowed.copy|copy(kotlin.Boolean?;kotlin.Boolean?;kotlin.String?){}[0]
+    final fun component4(): eu.vendeli.tgbot.types/User? // eu.vendeli.tgbot.types.webapp/WriteAccessAllowed.component4|component4(){}[0]
+    final fun copy(kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/String? = ..., eu.vendeli.tgbot.types/User? = ...): eu.vendeli.tgbot.types.webapp/WriteAccessAllowed // eu.vendeli.tgbot.types.webapp/WriteAccessAllowed.copy|copy(kotlin.Boolean?;kotlin.Boolean?;kotlin.String?;eu.vendeli.tgbot.types.User?){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // eu.vendeli.tgbot.types.webapp/WriteAccessAllowed.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // eu.vendeli.tgbot.types.webapp/WriteAccessAllowed.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // eu.vendeli.tgbot.types.webapp/WriteAccessAllowed.toString|toString(){}[0]
@@ -14741,26 +14929,12 @@ final class eu.vendeli.tgbot.types.widget/WidgetQueryWallet { // eu.vendeli.tgbo
 }
 
 final class eu.vendeli.tgbot.types/User : eu.vendeli.tgbot.types.component/IdLong { // eu.vendeli.tgbot.types/User|null[0]
-    constructor <init>(kotlin/Long, kotlin/Boolean, kotlin/String, kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ...) // eu.vendeli.tgbot.types/User.<init>|<init>(kotlin.Long;kotlin.Boolean;kotlin.String;kotlin.String?;kotlin.String?;kotlin.String?;kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?){}[0]
+    constructor <init>(kotlin/Long, kotlin/Boolean, kotlin/String, kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ...) // eu.vendeli.tgbot.types/User.<init>|<init>(kotlin.Long;kotlin.Boolean;kotlin.String;kotlin.String?;kotlin.String?;kotlin.String?;kotlin.Boolean?;kotlin.Boolean?){}[0]
 
     final val addedToAttachmentMenu // eu.vendeli.tgbot.types/User.addedToAttachmentMenu|{}addedToAttachmentMenu[0]
         final fun <get-addedToAttachmentMenu>(): kotlin/Boolean? // eu.vendeli.tgbot.types/User.addedToAttachmentMenu.<get-addedToAttachmentMenu>|<get-addedToAttachmentMenu>(){}[0]
-    final val allowsUsersToCreateTopics // eu.vendeli.tgbot.types/User.allowsUsersToCreateTopics|{}allowsUsersToCreateTopics[0]
-        final fun <get-allowsUsersToCreateTopics>(): kotlin/Boolean? // eu.vendeli.tgbot.types/User.allowsUsersToCreateTopics.<get-allowsUsersToCreateTopics>|<get-allowsUsersToCreateTopics>(){}[0]
-    final val canConnectToBusiness // eu.vendeli.tgbot.types/User.canConnectToBusiness|{}canConnectToBusiness[0]
-        final fun <get-canConnectToBusiness>(): kotlin/Boolean? // eu.vendeli.tgbot.types/User.canConnectToBusiness.<get-canConnectToBusiness>|<get-canConnectToBusiness>(){}[0]
-    final val canJoinGroups // eu.vendeli.tgbot.types/User.canJoinGroups|{}canJoinGroups[0]
-        final fun <get-canJoinGroups>(): kotlin/Boolean? // eu.vendeli.tgbot.types/User.canJoinGroups.<get-canJoinGroups>|<get-canJoinGroups>(){}[0]
-    final val canManageBots // eu.vendeli.tgbot.types/User.canManageBots|{}canManageBots[0]
-        final fun <get-canManageBots>(): kotlin/Boolean? // eu.vendeli.tgbot.types/User.canManageBots.<get-canManageBots>|<get-canManageBots>(){}[0]
-    final val canReadAllGroupMessages // eu.vendeli.tgbot.types/User.canReadAllGroupMessages|{}canReadAllGroupMessages[0]
-        final fun <get-canReadAllGroupMessages>(): kotlin/Boolean? // eu.vendeli.tgbot.types/User.canReadAllGroupMessages.<get-canReadAllGroupMessages>|<get-canReadAllGroupMessages>(){}[0]
     final val firstName // eu.vendeli.tgbot.types/User.firstName|{}firstName[0]
         final fun <get-firstName>(): kotlin/String // eu.vendeli.tgbot.types/User.firstName.<get-firstName>|<get-firstName>(){}[0]
-    final val hasMainWebApp // eu.vendeli.tgbot.types/User.hasMainWebApp|{}hasMainWebApp[0]
-        final fun <get-hasMainWebApp>(): kotlin/Boolean? // eu.vendeli.tgbot.types/User.hasMainWebApp.<get-hasMainWebApp>|<get-hasMainWebApp>(){}[0]
-    final val hasTopicsEnabled // eu.vendeli.tgbot.types/User.hasTopicsEnabled|{}hasTopicsEnabled[0]
-        final fun <get-hasTopicsEnabled>(): kotlin/Boolean? // eu.vendeli.tgbot.types/User.hasTopicsEnabled.<get-hasTopicsEnabled>|<get-hasTopicsEnabled>(){}[0]
     final val id // eu.vendeli.tgbot.types/User.id|{}id[0]
         final fun <get-id>(): kotlin/Long // eu.vendeli.tgbot.types/User.id.<get-id>|<get-id>(){}[0]
     final val isBot // eu.vendeli.tgbot.types/User.isBot|{}isBot[0]
@@ -14771,25 +14945,10 @@ final class eu.vendeli.tgbot.types/User : eu.vendeli.tgbot.types.component/IdLon
         final fun <get-languageCode>(): kotlin/String? // eu.vendeli.tgbot.types/User.languageCode.<get-languageCode>|<get-languageCode>(){}[0]
     final val lastName // eu.vendeli.tgbot.types/User.lastName|{}lastName[0]
         final fun <get-lastName>(): kotlin/String? // eu.vendeli.tgbot.types/User.lastName.<get-lastName>|<get-lastName>(){}[0]
-    final val supportsGuestQueries // eu.vendeli.tgbot.types/User.supportsGuestQueries|{}supportsGuestQueries[0]
-        final fun <get-supportsGuestQueries>(): kotlin/Boolean? // eu.vendeli.tgbot.types/User.supportsGuestQueries.<get-supportsGuestQueries>|<get-supportsGuestQueries>(){}[0]
-    final val supportsInlineQueries // eu.vendeli.tgbot.types/User.supportsInlineQueries|{}supportsInlineQueries[0]
-        final fun <get-supportsInlineQueries>(): kotlin/Boolean? // eu.vendeli.tgbot.types/User.supportsInlineQueries.<get-supportsInlineQueries>|<get-supportsInlineQueries>(){}[0]
-    final val supportsJoinRequestQueries // eu.vendeli.tgbot.types/User.supportsJoinRequestQueries|{}supportsJoinRequestQueries[0]
-        final fun <get-supportsJoinRequestQueries>(): kotlin/Boolean? // eu.vendeli.tgbot.types/User.supportsJoinRequestQueries.<get-supportsJoinRequestQueries>|<get-supportsJoinRequestQueries>(){}[0]
     final val username // eu.vendeli.tgbot.types/User.username|{}username[0]
         final fun <get-username>(): kotlin/String? // eu.vendeli.tgbot.types/User.username.<get-username>|<get-username>(){}[0]
 
     final fun component1(): kotlin/Long // eu.vendeli.tgbot.types/User.component1|component1(){}[0]
-    final fun component10(): kotlin/Boolean? // eu.vendeli.tgbot.types/User.component10|component10(){}[0]
-    final fun component11(): kotlin/Boolean? // eu.vendeli.tgbot.types/User.component11|component11(){}[0]
-    final fun component12(): kotlin/Boolean? // eu.vendeli.tgbot.types/User.component12|component12(){}[0]
-    final fun component13(): kotlin/Boolean? // eu.vendeli.tgbot.types/User.component13|component13(){}[0]
-    final fun component14(): kotlin/Boolean? // eu.vendeli.tgbot.types/User.component14|component14(){}[0]
-    final fun component15(): kotlin/Boolean? // eu.vendeli.tgbot.types/User.component15|component15(){}[0]
-    final fun component16(): kotlin/Boolean? // eu.vendeli.tgbot.types/User.component16|component16(){}[0]
-    final fun component17(): kotlin/Boolean? // eu.vendeli.tgbot.types/User.component17|component17(){}[0]
-    final fun component18(): kotlin/Boolean? // eu.vendeli.tgbot.types/User.component18|component18(){}[0]
     final fun component2(): kotlin/Boolean // eu.vendeli.tgbot.types/User.component2|component2(){}[0]
     final fun component3(): kotlin/String // eu.vendeli.tgbot.types/User.component3|component3(){}[0]
     final fun component4(): kotlin/String? // eu.vendeli.tgbot.types/User.component4|component4(){}[0]
@@ -14797,8 +14956,7 @@ final class eu.vendeli.tgbot.types/User : eu.vendeli.tgbot.types.component/IdLon
     final fun component6(): kotlin/String? // eu.vendeli.tgbot.types/User.component6|component6(){}[0]
     final fun component7(): kotlin/Boolean? // eu.vendeli.tgbot.types/User.component7|component7(){}[0]
     final fun component8(): kotlin/Boolean? // eu.vendeli.tgbot.types/User.component8|component8(){}[0]
-    final fun component9(): kotlin/Boolean? // eu.vendeli.tgbot.types/User.component9|component9(){}[0]
-    final fun copy(kotlin/Long = ..., kotlin/Boolean = ..., kotlin/String = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ...): eu.vendeli.tgbot.types/User // eu.vendeli.tgbot.types/User.copy|copy(kotlin.Long;kotlin.Boolean;kotlin.String;kotlin.String?;kotlin.String?;kotlin.String?;kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?;kotlin.Boolean?){}[0]
+    final fun copy(kotlin/Long = ..., kotlin/Boolean = ..., kotlin/String = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/Boolean? = ..., kotlin/Boolean? = ...): eu.vendeli.tgbot.types/User // eu.vendeli.tgbot.types/User.copy|copy(kotlin.Long;kotlin.Boolean;kotlin.String;kotlin.String?;kotlin.String?;kotlin.String?;kotlin.Boolean?;kotlin.Boolean?){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // eu.vendeli.tgbot.types/User.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // eu.vendeli.tgbot.types/User.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // eu.vendeli.tgbot.types/User.toString|toString(){}[0]
@@ -15034,7 +15192,7 @@ open class eu.vendeli.tgbot.utils.builders/RichBlocksBuilder { // eu.vendeli.tgb
     final fun blockquote(kotlin/String? = ..., kotlin/Function1<eu.vendeli.tgbot.utils.builders/RichBlocksBuilder, kotlin/Unit>) // eu.vendeli.tgbot.utils.builders/RichBlocksBuilder.blockquote|blockquote(kotlin.String?;kotlin.Function1<eu.vendeli.tgbot.utils.builders.RichBlocksBuilder,kotlin.Unit>){}[0]
     final fun details(kotlin/String, kotlin/Boolean? = ..., kotlin/Function1<eu.vendeli.tgbot.utils.builders/RichBlocksBuilder, kotlin/Unit>) // eu.vendeli.tgbot.utils.builders/RichBlocksBuilder.details|details(kotlin.String;kotlin.Boolean?;kotlin.Function1<eu.vendeli.tgbot.utils.builders.RichBlocksBuilder,kotlin.Unit>){}[0]
     final fun divider() // eu.vendeli.tgbot.utils.builders/RichBlocksBuilder.divider|divider(){}[0]
-    final fun expandableBlockquote(kotlin/String? = ..., kotlin/Function1<eu.vendeli.tgbot.utils.builders/RichTextBuilder, kotlin/Unit>) // eu.vendeli.tgbot.utils.builders/RichBlocksBuilder.expandableBlockquote|expandableBlockquote(kotlin.String?;kotlin.Function1<eu.vendeli.tgbot.utils.builders.RichTextBuilder,kotlin.Unit>){}[0]
+    final fun expandableBlockquote(kotlin/String? = ..., kotlin/Function1<eu.vendeli.tgbot.utils.builders/RichBlocksBuilder, kotlin/Unit>) // eu.vendeli.tgbot.utils.builders/RichBlocksBuilder.expandableBlockquote|expandableBlockquote(kotlin.String?;kotlin.Function1<eu.vendeli.tgbot.utils.builders.RichBlocksBuilder,kotlin.Unit>){}[0]
     final fun footer(kotlin/Function1<eu.vendeli.tgbot.utils.builders/RichTextBuilder, kotlin/Unit>) // eu.vendeli.tgbot.utils.builders/RichBlocksBuilder.footer|footer(kotlin.Function1<eu.vendeli.tgbot.utils.builders.RichTextBuilder,kotlin.Unit>){}[0]
     final fun footer(kotlin/String) // eu.vendeli.tgbot.utils.builders/RichBlocksBuilder.footer|footer(kotlin.String){}[0]
     final fun heading(kotlin/Int = ..., kotlin/Function1<eu.vendeli.tgbot.utils.builders/RichTextBuilder, kotlin/Unit>) // eu.vendeli.tgbot.utils.builders/RichBlocksBuilder.heading|heading(kotlin.Int;kotlin.Function1<eu.vendeli.tgbot.utils.builders.RichTextBuilder,kotlin.Unit>){}[0]
@@ -18526,16 +18684,16 @@ sealed class eu.vendeli.tgbot.types.media/InputRichBlock { // eu.vendeli.tgbot.t
     }
 
     final class ExpandableBlockQuotation : eu.vendeli.tgbot.types.media/InputRichBlock { // eu.vendeli.tgbot.types.media/InputRichBlock.ExpandableBlockQuotation|null[0]
-        constructor <init>(eu.vendeli.tgbot.types.msg/RichText, eu.vendeli.tgbot.types.msg/RichText? = ...) // eu.vendeli.tgbot.types.media/InputRichBlock.ExpandableBlockQuotation.<init>|<init>(eu.vendeli.tgbot.types.msg.RichText;eu.vendeli.tgbot.types.msg.RichText?){}[0]
+        constructor <init>(kotlin.collections/List<eu.vendeli.tgbot.types.media/InputRichBlock>, eu.vendeli.tgbot.types.msg/RichText? = ...) // eu.vendeli.tgbot.types.media/InputRichBlock.ExpandableBlockQuotation.<init>|<init>(kotlin.collections.List<eu.vendeli.tgbot.types.media.InputRichBlock>;eu.vendeli.tgbot.types.msg.RichText?){}[0]
 
+        final val blocks // eu.vendeli.tgbot.types.media/InputRichBlock.ExpandableBlockQuotation.blocks|{}blocks[0]
+            final fun <get-blocks>(): kotlin.collections/List<eu.vendeli.tgbot.types.media/InputRichBlock> // eu.vendeli.tgbot.types.media/InputRichBlock.ExpandableBlockQuotation.blocks.<get-blocks>|<get-blocks>(){}[0]
         final val credit // eu.vendeli.tgbot.types.media/InputRichBlock.ExpandableBlockQuotation.credit|{}credit[0]
             final fun <get-credit>(): eu.vendeli.tgbot.types.msg/RichText? // eu.vendeli.tgbot.types.media/InputRichBlock.ExpandableBlockQuotation.credit.<get-credit>|<get-credit>(){}[0]
-        final val text // eu.vendeli.tgbot.types.media/InputRichBlock.ExpandableBlockQuotation.text|{}text[0]
-            final fun <get-text>(): eu.vendeli.tgbot.types.msg/RichText // eu.vendeli.tgbot.types.media/InputRichBlock.ExpandableBlockQuotation.text.<get-text>|<get-text>(){}[0]
 
-        final fun component1(): eu.vendeli.tgbot.types.msg/RichText // eu.vendeli.tgbot.types.media/InputRichBlock.ExpandableBlockQuotation.component1|component1(){}[0]
+        final fun component1(): kotlin.collections/List<eu.vendeli.tgbot.types.media/InputRichBlock> // eu.vendeli.tgbot.types.media/InputRichBlock.ExpandableBlockQuotation.component1|component1(){}[0]
         final fun component2(): eu.vendeli.tgbot.types.msg/RichText? // eu.vendeli.tgbot.types.media/InputRichBlock.ExpandableBlockQuotation.component2|component2(){}[0]
-        final fun copy(eu.vendeli.tgbot.types.msg/RichText = ..., eu.vendeli.tgbot.types.msg/RichText? = ...): eu.vendeli.tgbot.types.media/InputRichBlock.ExpandableBlockQuotation // eu.vendeli.tgbot.types.media/InputRichBlock.ExpandableBlockQuotation.copy|copy(eu.vendeli.tgbot.types.msg.RichText;eu.vendeli.tgbot.types.msg.RichText?){}[0]
+        final fun copy(kotlin.collections/List<eu.vendeli.tgbot.types.media/InputRichBlock> = ..., eu.vendeli.tgbot.types.msg/RichText? = ...): eu.vendeli.tgbot.types.media/InputRichBlock.ExpandableBlockQuotation // eu.vendeli.tgbot.types.media/InputRichBlock.ExpandableBlockQuotation.copy|copy(kotlin.collections.List<eu.vendeli.tgbot.types.media.InputRichBlock>;eu.vendeli.tgbot.types.msg.RichText?){}[0]
         final fun equals(kotlin/Any?): kotlin/Boolean // eu.vendeli.tgbot.types.media/InputRichBlock.ExpandableBlockQuotation.equals|equals(kotlin.Any?){}[0]
         final fun hashCode(): kotlin/Int // eu.vendeli.tgbot.types.media/InputRichBlock.ExpandableBlockQuotation.hashCode|hashCode(){}[0]
         final fun toString(): kotlin/String // eu.vendeli.tgbot.types.media/InputRichBlock.ExpandableBlockQuotation.toString|toString(){}[0]
@@ -18550,6 +18708,8 @@ sealed class eu.vendeli.tgbot.types.media/InputRichBlock { // eu.vendeli.tgbot.t
         }
 
         final object Companion { // eu.vendeli.tgbot.types.media/InputRichBlock.ExpandableBlockQuotation.Companion|null[0]
+            final val $childSerializers // eu.vendeli.tgbot.types.media/InputRichBlock.ExpandableBlockQuotation.Companion.$childSerializers|{}$childSerializers[0]
+
             final fun serializer(): kotlinx.serialization/KSerializer<eu.vendeli.tgbot.types.media/InputRichBlock.ExpandableBlockQuotation> // eu.vendeli.tgbot.types.media/InputRichBlock.ExpandableBlockQuotation.Companion.serializer|serializer(){}[0]
         }
     }
@@ -19564,16 +19724,16 @@ sealed class eu.vendeli.tgbot.types.msg/RichBlock { // eu.vendeli.tgbot.types.ms
     }
 
     final class ExpandableBlockQuotation : eu.vendeli.tgbot.types.msg/RichBlock { // eu.vendeli.tgbot.types.msg/RichBlock.ExpandableBlockQuotation|null[0]
-        constructor <init>(eu.vendeli.tgbot.types.msg/RichText, eu.vendeli.tgbot.types.msg/RichText? = ...) // eu.vendeli.tgbot.types.msg/RichBlock.ExpandableBlockQuotation.<init>|<init>(eu.vendeli.tgbot.types.msg.RichText;eu.vendeli.tgbot.types.msg.RichText?){}[0]
+        constructor <init>(kotlin.collections/List<eu.vendeli.tgbot.types.msg/RichBlock>, eu.vendeli.tgbot.types.msg/RichText? = ...) // eu.vendeli.tgbot.types.msg/RichBlock.ExpandableBlockQuotation.<init>|<init>(kotlin.collections.List<eu.vendeli.tgbot.types.msg.RichBlock>;eu.vendeli.tgbot.types.msg.RichText?){}[0]
 
+        final val blocks // eu.vendeli.tgbot.types.msg/RichBlock.ExpandableBlockQuotation.blocks|{}blocks[0]
+            final fun <get-blocks>(): kotlin.collections/List<eu.vendeli.tgbot.types.msg/RichBlock> // eu.vendeli.tgbot.types.msg/RichBlock.ExpandableBlockQuotation.blocks.<get-blocks>|<get-blocks>(){}[0]
         final val credit // eu.vendeli.tgbot.types.msg/RichBlock.ExpandableBlockQuotation.credit|{}credit[0]
             final fun <get-credit>(): eu.vendeli.tgbot.types.msg/RichText? // eu.vendeli.tgbot.types.msg/RichBlock.ExpandableBlockQuotation.credit.<get-credit>|<get-credit>(){}[0]
-        final val text // eu.vendeli.tgbot.types.msg/RichBlock.ExpandableBlockQuotation.text|{}text[0]
-            final fun <get-text>(): eu.vendeli.tgbot.types.msg/RichText // eu.vendeli.tgbot.types.msg/RichBlock.ExpandableBlockQuotation.text.<get-text>|<get-text>(){}[0]
 
-        final fun component1(): eu.vendeli.tgbot.types.msg/RichText // eu.vendeli.tgbot.types.msg/RichBlock.ExpandableBlockQuotation.component1|component1(){}[0]
+        final fun component1(): kotlin.collections/List<eu.vendeli.tgbot.types.msg/RichBlock> // eu.vendeli.tgbot.types.msg/RichBlock.ExpandableBlockQuotation.component1|component1(){}[0]
         final fun component2(): eu.vendeli.tgbot.types.msg/RichText? // eu.vendeli.tgbot.types.msg/RichBlock.ExpandableBlockQuotation.component2|component2(){}[0]
-        final fun copy(eu.vendeli.tgbot.types.msg/RichText = ..., eu.vendeli.tgbot.types.msg/RichText? = ...): eu.vendeli.tgbot.types.msg/RichBlock.ExpandableBlockQuotation // eu.vendeli.tgbot.types.msg/RichBlock.ExpandableBlockQuotation.copy|copy(eu.vendeli.tgbot.types.msg.RichText;eu.vendeli.tgbot.types.msg.RichText?){}[0]
+        final fun copy(kotlin.collections/List<eu.vendeli.tgbot.types.msg/RichBlock> = ..., eu.vendeli.tgbot.types.msg/RichText? = ...): eu.vendeli.tgbot.types.msg/RichBlock.ExpandableBlockQuotation // eu.vendeli.tgbot.types.msg/RichBlock.ExpandableBlockQuotation.copy|copy(kotlin.collections.List<eu.vendeli.tgbot.types.msg.RichBlock>;eu.vendeli.tgbot.types.msg.RichText?){}[0]
         final fun equals(kotlin/Any?): kotlin/Boolean // eu.vendeli.tgbot.types.msg/RichBlock.ExpandableBlockQuotation.equals|equals(kotlin.Any?){}[0]
         final fun hashCode(): kotlin/Int // eu.vendeli.tgbot.types.msg/RichBlock.ExpandableBlockQuotation.hashCode|hashCode(){}[0]
         final fun toString(): kotlin/String // eu.vendeli.tgbot.types.msg/RichBlock.ExpandableBlockQuotation.toString|toString(){}[0]
@@ -19588,6 +19748,8 @@ sealed class eu.vendeli.tgbot.types.msg/RichBlock { // eu.vendeli.tgbot.types.ms
         }
 
         final object Companion { // eu.vendeli.tgbot.types.msg/RichBlock.ExpandableBlockQuotation.Companion|null[0]
+            final val $childSerializers // eu.vendeli.tgbot.types.msg/RichBlock.ExpandableBlockQuotation.Companion.$childSerializers|{}$childSerializers[0]
+
             final fun serializer(): kotlinx.serialization/KSerializer<eu.vendeli.tgbot.types.msg/RichBlock.ExpandableBlockQuotation> // eu.vendeli.tgbot.types.msg/RichBlock.ExpandableBlockQuotation.Companion.serializer|serializer(){}[0]
         }
     }
@@ -22279,6 +22441,7 @@ final inline fun eu.vendeli.tgbot.api.botactions/setMyDefaultAdministratorRights
 final inline fun eu.vendeli.tgbot.api.botactions/setMyDescription(kotlin/String? = ..., kotlin/String? = ...): eu.vendeli.tgbot.api.botactions/SetMyDescriptionAction // eu.vendeli.tgbot.api.botactions/setMyDescription|setMyDescription(kotlin.String?;kotlin.String?){}[0]
 final inline fun eu.vendeli.tgbot.api.botactions/setMyName(kotlin/String? = ..., kotlin/String? = ...): eu.vendeli.tgbot.api.botactions/SetMyNameAction // eu.vendeli.tgbot.api.botactions/setMyName|setMyName(kotlin.String?;kotlin.String?){}[0]
 final inline fun eu.vendeli.tgbot.api.botactions/setMyProfilePhoto(eu.vendeli.tgbot.types.media/InputProfilePhoto): eu.vendeli.tgbot.api.botactions/SetMyProfilePhotoAction // eu.vendeli.tgbot.api.botactions/setMyProfilePhoto|setMyProfilePhoto(eu.vendeli.tgbot.types.media.InputProfilePhoto){}[0]
+final inline fun eu.vendeli.tgbot.api.botactions/setMySettings(): eu.vendeli.tgbot.api.botactions/SetMySettingsAction // eu.vendeli.tgbot.api.botactions/setMySettings|setMySettings(){}[0]
 final inline fun eu.vendeli.tgbot.api.botactions/setMyShortDescription(kotlin/String? = ..., kotlin/String? = ...): eu.vendeli.tgbot.api.botactions/SetMyShortDescriptionAction // eu.vendeli.tgbot.api.botactions/setMyShortDescription|setMyShortDescription(kotlin.String?;kotlin.String?){}[0]
 final inline fun eu.vendeli.tgbot.api.botactions/setUserEmojiStatus(kotlin/Long, kotlin/String? = ..., kotlin.time/Instant? = ...): eu.vendeli.tgbot.api.botactions/SetUserEmojiStatusAction // eu.vendeli.tgbot.api.botactions/setUserEmojiStatus|setUserEmojiStatus(kotlin.Long;kotlin.String?;kotlin.time.Instant?){}[0]
 final inline fun eu.vendeli.tgbot.api.botactions/setWebhook(kotlin/String): eu.vendeli.tgbot.api.botactions/SetWebhookAction // eu.vendeli.tgbot.api.botactions/setWebhook|setWebhook(kotlin.String){}[0]

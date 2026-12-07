@@ -52,7 +52,7 @@ class SendPollAction(
  * @param isAnonymous True, if the poll needs to be anonymous, defaults to True
  * @param type Poll type, "quiz" or "regular", defaults to "regular"
  * @param allowsMultipleAnswers Pass True if the poll allows multiple answers, defaults to False
- * @param allowsRevoting Pass True if the poll allows to change chosen answer options, defaults to False for quizzes and to True for regular polls
+ * @param allowsRevoting Pass True if the poll allows changing the chosen answer options, defaults to False for quizzes and to True for regular polls
  * @param shuffleOptions Pass True if the poll options must be shown in random order
  * @param allowAddingOptions Pass True if answer options can be added to the poll after creation; not supported for anonymous polls and quizzes
  * @param hideResultsUntilCloses Pass True if poll results must be shown only after the poll closes

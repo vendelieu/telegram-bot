@@ -23,7 +23,7 @@ class SetBusinessAccountBioAction(
 }
 
 /**
- * Changes the bio of a managed business account. Requires the can_change_bio business bot right. Returns True on success.
+ * Changes the bio of a managed business account. Requires the can_edit_bio business bot right. Returns True on success.
  *
  * [Api reference](https://core.telegram.org/bots/api#setbusinessaccountbio)
  * @param businessConnectionId Unique identifier of the business connection

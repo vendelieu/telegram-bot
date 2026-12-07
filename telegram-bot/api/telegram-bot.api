@@ -460,6 +460,17 @@ public final class eu/vendeli/tgbot/api/botactions/SetMyProfilePhotoKt {
 	public static final fun setMyProfilePhoto (Leu/vendeli/tgbot/types/media/InputProfilePhoto;)Leu/vendeli/tgbot/api/botactions/SetMyProfilePhotoAction;
 }
 
+public final class eu/vendeli/tgbot/api/botactions/SetMySettingsAction : eu/vendeli/tgbot/interfaces/action/SimpleAction, eu/vendeli/tgbot/interfaces/features/OptionsFeature {
+	public fun <init> ()V
+	public synthetic fun getOptions$eu_vendeli_telegram_bot ()Leu/vendeli/tgbot/types/options/Options;
+	public fun options (Lkotlin/jvm/functions/Function1;)Leu/vendeli/tgbot/api/botactions/SetMySettingsAction;
+	public synthetic fun options (Lkotlin/jvm/functions/Function1;)Leu/vendeli/tgbot/interfaces/action/TgAction;
+}
+
+public final class eu/vendeli/tgbot/api/botactions/SetMySettingsKt {
+	public static final fun setMySettings ()Leu/vendeli/tgbot/api/botactions/SetMySettingsAction;
+}
+
 public final class eu/vendeli/tgbot/api/botactions/SetMyShortDescriptionAction : eu/vendeli/tgbot/interfaces/action/SimpleAction {
 	public fun <init> ()V
 	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
@@ -3876,18 +3887,9 @@ public abstract interface class eu/vendeli/tgbot/interfaces/session/SessionStora
 
 public final class eu/vendeli/tgbot/types/User : eu/vendeli/tgbot/types/component/IdLong {
 	public static final field Companion Leu/vendeli/tgbot/types/User$Companion;
-	public fun <init> (JZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;)V
-	public synthetic fun <init> (JZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (JZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Boolean;)V
+	public synthetic fun <init> (JZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Boolean;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()J
-	public final fun component10 ()Ljava/lang/Boolean;
-	public final fun component11 ()Ljava/lang/Boolean;
-	public final fun component12 ()Ljava/lang/Boolean;
-	public final fun component13 ()Ljava/lang/Boolean;
-	public final fun component14 ()Ljava/lang/Boolean;
-	public final fun component15 ()Ljava/lang/Boolean;
-	public final fun component16 ()Ljava/lang/Boolean;
-	public final fun component17 ()Ljava/lang/Boolean;
-	public final fun component18 ()Ljava/lang/Boolean;
 	public final fun component2 ()Z
 	public final fun component3 ()Ljava/lang/String;
 	public final fun component4 ()Ljava/lang/String;
@@ -3895,25 +3897,14 @@ public final class eu/vendeli/tgbot/types/User : eu/vendeli/tgbot/types/componen
 	public final fun component6 ()Ljava/lang/String;
 	public final fun component7 ()Ljava/lang/Boolean;
 	public final fun component8 ()Ljava/lang/Boolean;
-	public final fun component9 ()Ljava/lang/Boolean;
-	public final fun copy (JZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;)Leu/vendeli/tgbot/types/User;
-	public static synthetic fun copy$default (Leu/vendeli/tgbot/types/User;JZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;ILjava/lang/Object;)Leu/vendeli/tgbot/types/User;
+	public final fun copy (JZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Boolean;)Leu/vendeli/tgbot/types/User;
+	public static synthetic fun copy$default (Leu/vendeli/tgbot/types/User;JZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Boolean;ILjava/lang/Object;)Leu/vendeli/tgbot/types/User;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getAddedToAttachmentMenu ()Ljava/lang/Boolean;
-	public final fun getAllowsUsersToCreateTopics ()Ljava/lang/Boolean;
-	public final fun getCanConnectToBusiness ()Ljava/lang/Boolean;
-	public final fun getCanJoinGroups ()Ljava/lang/Boolean;
-	public final fun getCanManageBots ()Ljava/lang/Boolean;
-	public final fun getCanReadAllGroupMessages ()Ljava/lang/Boolean;
 	public final fun getFirstName ()Ljava/lang/String;
-	public final fun getHasMainWebApp ()Ljava/lang/Boolean;
-	public final fun getHasTopicsEnabled ()Ljava/lang/Boolean;
 	public fun getId ()J
 	public final fun getLanguageCode ()Ljava/lang/String;
 	public final fun getLastName ()Ljava/lang/String;
-	public final fun getSupportsGuestQueries ()Ljava/lang/Boolean;
-	public final fun getSupportsInlineQueries ()Ljava/lang/Boolean;
-	public final fun getSupportsJoinRequestQueries ()Ljava/lang/Boolean;
 	public final fun getUsername ()Ljava/lang/String;
 	public fun hashCode ()I
 	public final fun isBot ()Z
@@ -4400,6 +4391,68 @@ public final class eu/vendeli/tgbot/types/bot/BotDescription$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
+public final class eu/vendeli/tgbot/types/bot/BotFullInfo : eu/vendeli/tgbot/types/component/IdLong {
+	public static final field Companion Leu/vendeli/tgbot/types/bot/BotFullInfo$Companion;
+	public fun <init> (JZLjava/lang/String;Ljava/lang/String;Ljava/util/List;ZZZZLjava/lang/String;ZZZZZZZZ)V
+	public synthetic fun <init> (JZLjava/lang/String;Ljava/lang/String;Ljava/util/List;ZZZZLjava/lang/String;ZZZZZZZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()J
+	public final fun component10 ()Ljava/lang/String;
+	public final fun component11 ()Z
+	public final fun component12 ()Z
+	public final fun component13 ()Z
+	public final fun component14 ()Z
+	public final fun component15 ()Z
+	public final fun component16 ()Z
+	public final fun component17 ()Z
+	public final fun component18 ()Z
+	public final fun component2 ()Z
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/util/List;
+	public final fun component6 ()Z
+	public final fun component7 ()Z
+	public final fun component8 ()Z
+	public final fun component9 ()Z
+	public final fun copy (JZLjava/lang/String;Ljava/lang/String;Ljava/util/List;ZZZZLjava/lang/String;ZZZZZZZZ)Leu/vendeli/tgbot/types/bot/BotFullInfo;
+	public static synthetic fun copy$default (Leu/vendeli/tgbot/types/bot/BotFullInfo;JZLjava/lang/String;Ljava/lang/String;Ljava/util/List;ZZZZLjava/lang/String;ZZZZZZZZILjava/lang/Object;)Leu/vendeli/tgbot/types/bot/BotFullInfo;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getActiveUsernames ()Ljava/util/List;
+	public final fun getAllowsUsersToCreateTopics ()Z
+	public final fun getCanConnectToBusiness ()Z
+	public final fun getCanJoinGroups ()Z
+	public final fun getCanManageBots ()Z
+	public final fun getCanReadAllGroupMessages ()Z
+	public final fun getFirstName ()Ljava/lang/String;
+	public final fun getHasMainWebApp ()Z
+	public final fun getHasTopicSidebar ()Z
+	public final fun getHasTopicsEnabled ()Z
+	public fun getId ()J
+	public final fun getInlineQueryPlaceholder ()Ljava/lang/String;
+	public final fun getNeedsInlineQueryLocation ()Z
+	public final fun getSupportsGuestQueries ()Z
+	public final fun getSupportsInlineQueries ()Z
+	public final fun getSupportsJoinRequestQueries ()Z
+	public final fun getUsername ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isBot ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class eu/vendeli/tgbot/types/bot/BotFullInfo$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Leu/vendeli/tgbot/types/bot/BotFullInfo$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Leu/vendeli/tgbot/types/bot/BotFullInfo;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Leu/vendeli/tgbot/types/bot/BotFullInfo;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class eu/vendeli/tgbot/types/bot/BotFullInfo$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
 public final class eu/vendeli/tgbot/types/bot/BotName {
 	public static final field Companion Leu/vendeli/tgbot/types/bot/BotName$Companion;
 	public fun <init> (Ljava/lang/String;)V
@@ -4482,6 +4535,20 @@ public final synthetic class eu/vendeli/tgbot/types/bot/BotSubscriptionUpdated$$
 }
 
 public final class eu/vendeli/tgbot/types/bot/BotSubscriptionUpdated$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class eu/vendeli/tgbot/types/bot/CallbackQueryMode : java/lang/Enum {
+	public static final field Auto Leu/vendeli/tgbot/types/bot/CallbackQueryMode;
+	public static final field Companion Leu/vendeli/tgbot/types/bot/CallbackQueryMode$Companion;
+	public static final field Default Leu/vendeli/tgbot/types/bot/CallbackQueryMode;
+	public static final field Inline Leu/vendeli/tgbot/types/bot/CallbackQueryMode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Leu/vendeli/tgbot/types/bot/CallbackQueryMode;
+	public static fun values ()[Leu/vendeli/tgbot/types/bot/CallbackQueryMode;
+}
+
+public final class eu/vendeli/tgbot/types/bot/CallbackQueryMode$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
@@ -12829,15 +12896,15 @@ public final class eu/vendeli/tgbot/types/media/InputRichBlock$Document$Companio
 
 public final class eu/vendeli/tgbot/types/media/InputRichBlock$ExpandableBlockQuotation : eu/vendeli/tgbot/types/media/InputRichBlock {
 	public static final field Companion Leu/vendeli/tgbot/types/media/InputRichBlock$ExpandableBlockQuotation$Companion;
-	public fun <init> (Leu/vendeli/tgbot/types/msg/RichText;Leu/vendeli/tgbot/types/msg/RichText;)V
-	public synthetic fun <init> (Leu/vendeli/tgbot/types/msg/RichText;Leu/vendeli/tgbot/types/msg/RichText;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun component1 ()Leu/vendeli/tgbot/types/msg/RichText;
+	public fun <init> (Ljava/util/List;Leu/vendeli/tgbot/types/msg/RichText;)V
+	public synthetic fun <init> (Ljava/util/List;Leu/vendeli/tgbot/types/msg/RichText;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
 	public final fun component2 ()Leu/vendeli/tgbot/types/msg/RichText;
-	public final fun copy (Leu/vendeli/tgbot/types/msg/RichText;Leu/vendeli/tgbot/types/msg/RichText;)Leu/vendeli/tgbot/types/media/InputRichBlock$ExpandableBlockQuotation;
-	public static synthetic fun copy$default (Leu/vendeli/tgbot/types/media/InputRichBlock$ExpandableBlockQuotation;Leu/vendeli/tgbot/types/msg/RichText;Leu/vendeli/tgbot/types/msg/RichText;ILjava/lang/Object;)Leu/vendeli/tgbot/types/media/InputRichBlock$ExpandableBlockQuotation;
+	public final fun copy (Ljava/util/List;Leu/vendeli/tgbot/types/msg/RichText;)Leu/vendeli/tgbot/types/media/InputRichBlock$ExpandableBlockQuotation;
+	public static synthetic fun copy$default (Leu/vendeli/tgbot/types/media/InputRichBlock$ExpandableBlockQuotation;Ljava/util/List;Leu/vendeli/tgbot/types/msg/RichText;ILjava/lang/Object;)Leu/vendeli/tgbot/types/media/InputRichBlock$ExpandableBlockQuotation;
 	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBlocks ()Ljava/util/List;
 	public final fun getCredit ()Leu/vendeli/tgbot/types/msg/RichText;
-	public final fun getText ()Leu/vendeli/tgbot/types/msg/RichText;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
@@ -15250,15 +15317,15 @@ public final class eu/vendeli/tgbot/types/msg/RichBlock$Document$Companion {
 
 public final class eu/vendeli/tgbot/types/msg/RichBlock$ExpandableBlockQuotation : eu/vendeli/tgbot/types/msg/RichBlock {
 	public static final field Companion Leu/vendeli/tgbot/types/msg/RichBlock$ExpandableBlockQuotation$Companion;
-	public fun <init> (Leu/vendeli/tgbot/types/msg/RichText;Leu/vendeli/tgbot/types/msg/RichText;)V
-	public synthetic fun <init> (Leu/vendeli/tgbot/types/msg/RichText;Leu/vendeli/tgbot/types/msg/RichText;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun component1 ()Leu/vendeli/tgbot/types/msg/RichText;
+	public fun <init> (Ljava/util/List;Leu/vendeli/tgbot/types/msg/RichText;)V
+	public synthetic fun <init> (Ljava/util/List;Leu/vendeli/tgbot/types/msg/RichText;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
 	public final fun component2 ()Leu/vendeli/tgbot/types/msg/RichText;
-	public final fun copy (Leu/vendeli/tgbot/types/msg/RichText;Leu/vendeli/tgbot/types/msg/RichText;)Leu/vendeli/tgbot/types/msg/RichBlock$ExpandableBlockQuotation;
-	public static synthetic fun copy$default (Leu/vendeli/tgbot/types/msg/RichBlock$ExpandableBlockQuotation;Leu/vendeli/tgbot/types/msg/RichText;Leu/vendeli/tgbot/types/msg/RichText;ILjava/lang/Object;)Leu/vendeli/tgbot/types/msg/RichBlock$ExpandableBlockQuotation;
+	public final fun copy (Ljava/util/List;Leu/vendeli/tgbot/types/msg/RichText;)Leu/vendeli/tgbot/types/msg/RichBlock$ExpandableBlockQuotation;
+	public static synthetic fun copy$default (Leu/vendeli/tgbot/types/msg/RichBlock$ExpandableBlockQuotation;Ljava/util/List;Leu/vendeli/tgbot/types/msg/RichText;ILjava/lang/Object;)Leu/vendeli/tgbot/types/msg/RichBlock$ExpandableBlockQuotation;
 	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBlocks ()Ljava/util/List;
 	public final fun getCredit ()Leu/vendeli/tgbot/types/msg/RichText;
-	public final fun getText ()Leu/vendeli/tgbot/types/msg/RichText;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
@@ -19318,6 +19385,78 @@ public final class eu/vendeli/tgbot/types/options/SetGameScoreOptions$Companion 
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
+public final class eu/vendeli/tgbot/types/options/SetMySettingsOptions : eu/vendeli/tgbot/types/options/Options {
+	public static final field Companion Leu/vendeli/tgbot/types/options/SetMySettingsOptions$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Integer;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Leu/vendeli/tgbot/types/bot/CallbackQueryMode;)V
+	public synthetic fun <init> (Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Integer;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Leu/vendeli/tgbot/types/bot/CallbackQueryMode;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/Boolean;
+	public final fun component10 ()Ljava/lang/Boolean;
+	public final fun component11 ()Ljava/lang/Boolean;
+	public final fun component12 ()Ljava/lang/Boolean;
+	public final fun component13 ()Ljava/lang/Boolean;
+	public final fun component14 ()Ljava/lang/Boolean;
+	public final fun component15 ()Leu/vendeli/tgbot/types/bot/CallbackQueryMode;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/Boolean;
+	public final fun component4 ()Ljava/lang/Integer;
+	public final fun component5 ()Ljava/lang/Boolean;
+	public final fun component6 ()Ljava/lang/Boolean;
+	public final fun component7 ()Ljava/lang/Boolean;
+	public final fun component8 ()Ljava/lang/Boolean;
+	public final fun component9 ()Ljava/lang/Boolean;
+	public final fun copy (Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Integer;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Leu/vendeli/tgbot/types/bot/CallbackQueryMode;)Leu/vendeli/tgbot/types/options/SetMySettingsOptions;
+	public static synthetic fun copy$default (Leu/vendeli/tgbot/types/options/SetMySettingsOptions;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Integer;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Leu/vendeli/tgbot/types/bot/CallbackQueryMode;ILjava/lang/Object;)Leu/vendeli/tgbot/types/options/SetMySettingsOptions;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAllowsUsersToCreateTopics ()Ljava/lang/Boolean;
+	public final fun getCallbackQueryMode ()Leu/vendeli/tgbot/types/bot/CallbackQueryMode;
+	public final fun getCanCommunicateWithBots ()Ljava/lang/Boolean;
+	public final fun getCanConnectToBusiness ()Ljava/lang/Boolean;
+	public final fun getCanJoinGroups ()Ljava/lang/Boolean;
+	public final fun getCanManageBots ()Ljava/lang/Boolean;
+	public final fun getCanReadAllGroupMessages ()Ljava/lang/Boolean;
+	public final fun getHasTopicSidebar ()Ljava/lang/Boolean;
+	public final fun getHasTopicsEnabled ()Ljava/lang/Boolean;
+	public final fun getInlineFeedbackShareDenominator ()Ljava/lang/Integer;
+	public final fun getInlineQueryPlaceholder ()Ljava/lang/String;
+	public final fun getNeedsInlineQueryLocation ()Ljava/lang/Boolean;
+	public final fun getSupportsGuestQueries ()Ljava/lang/Boolean;
+	public final fun getSupportsInlineQueries ()Ljava/lang/Boolean;
+	public final fun getSupportsJoinRequestQueries ()Ljava/lang/Boolean;
+	public fun hashCode ()I
+	public final fun setAllowsUsersToCreateTopics (Ljava/lang/Boolean;)V
+	public final fun setCallbackQueryMode (Leu/vendeli/tgbot/types/bot/CallbackQueryMode;)V
+	public final fun setCanCommunicateWithBots (Ljava/lang/Boolean;)V
+	public final fun setCanConnectToBusiness (Ljava/lang/Boolean;)V
+	public final fun setCanJoinGroups (Ljava/lang/Boolean;)V
+	public final fun setCanManageBots (Ljava/lang/Boolean;)V
+	public final fun setCanReadAllGroupMessages (Ljava/lang/Boolean;)V
+	public final fun setHasTopicSidebar (Ljava/lang/Boolean;)V
+	public final fun setHasTopicsEnabled (Ljava/lang/Boolean;)V
+	public final fun setInlineFeedbackShareDenominator (Ljava/lang/Integer;)V
+	public final fun setInlineQueryPlaceholder (Ljava/lang/String;)V
+	public final fun setNeedsInlineQueryLocation (Ljava/lang/Boolean;)V
+	public final fun setSupportsGuestQueries (Ljava/lang/Boolean;)V
+	public final fun setSupportsInlineQueries (Ljava/lang/Boolean;)V
+	public final fun setSupportsJoinRequestQueries (Ljava/lang/Boolean;)V
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class eu/vendeli/tgbot/types/options/SetMySettingsOptions$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Leu/vendeli/tgbot/types/options/SetMySettingsOptions$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Leu/vendeli/tgbot/types/options/SetMySettingsOptions;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Leu/vendeli/tgbot/types/options/SetMySettingsOptions;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class eu/vendeli/tgbot/types/options/SetMySettingsOptions$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
 public final class eu/vendeli/tgbot/types/options/SetWebhookOptions : eu/vendeli/tgbot/types/options/Options {
 	public static final field Companion Leu/vendeli/tgbot/types/options/SetWebhookOptions$Companion;
 	public fun <init> ()V
@@ -22386,16 +22525,18 @@ public final class eu/vendeli/tgbot/types/webapp/SentWebAppMessage$Companion {
 public final class eu/vendeli/tgbot/types/webapp/WriteAccessAllowed {
 	public static final field Companion Leu/vendeli/tgbot/types/webapp/WriteAccessAllowed$Companion;
 	public fun <init> ()V
-	public fun <init> (Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/String;)V
-	public synthetic fun <init> (Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/String;Leu/vendeli/tgbot/types/User;)V
+	public synthetic fun <init> (Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/String;Leu/vendeli/tgbot/types/User;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ljava/lang/Boolean;
 	public final fun component2 ()Ljava/lang/Boolean;
 	public final fun component3 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/String;)Leu/vendeli/tgbot/types/webapp/WriteAccessAllowed;
-	public static synthetic fun copy$default (Leu/vendeli/tgbot/types/webapp/WriteAccessAllowed;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/String;ILjava/lang/Object;)Leu/vendeli/tgbot/types/webapp/WriteAccessAllowed;
+	public final fun component4 ()Leu/vendeli/tgbot/types/User;
+	public final fun copy (Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/String;Leu/vendeli/tgbot/types/User;)Leu/vendeli/tgbot/types/webapp/WriteAccessAllowed;
+	public static synthetic fun copy$default (Leu/vendeli/tgbot/types/webapp/WriteAccessAllowed;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/String;Leu/vendeli/tgbot/types/User;ILjava/lang/Object;)Leu/vendeli/tgbot/types/webapp/WriteAccessAllowed;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getFromAttachmentMenu ()Ljava/lang/Boolean;
 	public final fun getFromRequest ()Ljava/lang/Boolean;
+	public final fun getInviter ()Leu/vendeli/tgbot/types/User;
 	public final fun getWebAppName ()Ljava/lang/String;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;

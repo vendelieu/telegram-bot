@@ -23,7 +23,7 @@ class ReadBusinessMessageAction(
 }
 
 /**
- * Marks incoming message as read on behalf of a business account. Requires the can_read_messages business bot right. Returns True on success.
+ * Marks an incoming message as read on behalf of a business account. Requires the can_read_messages business bot right. Returns True on success.
  *
  * [Api reference](https://core.telegram.org/bots/api#readbusinessmessage)
  * @param businessConnectionId Unique identifier of the business connection on behalf of which to read the message

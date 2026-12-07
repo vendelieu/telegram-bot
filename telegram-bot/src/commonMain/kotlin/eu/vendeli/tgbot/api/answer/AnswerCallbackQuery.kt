@@ -25,7 +25,7 @@ class AnswerCallbackQueryAction(
 }
 
 /**
- * Use this method to send answers to callback queries sent from inline keyboards. The answer will be displayed to the user as a notification at the top of the chat screen or as an alert. On success, True is returned.
+ * Use this method to send answers to callback queries sent from inline keyboards or rich messages. The answer will be displayed to the user as a notification at the top of the chat screen or as an alert. On success, True is returned.
  *
  * [Api reference](https://core.telegram.org/bots/api#answercallbackquery)
  * @param callbackQueryId Unique identifier for the query to be answered

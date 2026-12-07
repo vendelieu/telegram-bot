@@ -8,7 +8,7 @@ import kotlinx.serialization.Serializable
  *
  * [Api reference](https://core.telegram.org/bots/api#managedbotupdated)
  * @property user User that created the bot
- * @property bot Information about the bot. Token of the bot can be fetched using the method getManagedBotToken.
+ * @property bot Information about the bot. The token of the bot can be fetched using the method getManagedBotToken.
  */
 @Serializable
 data class ManagedBotUpdated(

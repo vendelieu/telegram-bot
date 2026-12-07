@@ -19,7 +19,7 @@ import kotlin.time.Duration
  * @property qualities Optional. List of available qualities of the video
  * @property fileName Optional. Original filename as defined by the sender
  * @property mimeType Optional. MIME type of the file as defined by the sender
- * @property fileSize Optional. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this value.
+ * @property fileSize Optional. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this value.
  */
 @Serializable
 data class Video(
