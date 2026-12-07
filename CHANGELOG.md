@@ -9,7 +9,7 @@
 * Added a Quarkus extension, `quarkus-ktgram`: configures bots from `ktgram.*` properties (several bots supported), resolves handlers from CDI, applies `BotConfiguration` beans and starts long polling on startup.
 * Added `TelegramBot.close()`, which stops the listener and closes the HTTP client the bot created (a client passed to the constructor stays open).
 * Fixed `escapeMarkdown`, `escapeMarkdownV2` and `escapeHTML` returning an empty string.
-* Fixed the default HTTP client being created and left open when a custom one is passed to `TelegramBot`.
+* Fixed an unused default HTTP client being created when a custom one is passed to `TelegramBot`.
 * Fixed session tracking recording the wrong message kind.
 * Spring starter: `maxHandlingRetries` is now the number of polling attempts, before it made one fewer.
 
