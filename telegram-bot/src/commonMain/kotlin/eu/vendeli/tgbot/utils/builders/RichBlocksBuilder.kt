@@ -78,9 +78,9 @@ open class RichBlocksBuilder internal constructor() {
     fun blockquote(credit: String? = null, block: RichBlocksBuilder.() -> Unit) =
         add(InputRichBlock.BlockQuotation(richBlocks(block), credit?.toRichText()))
 
-    /** Add an expandable block quotation with optional plain-text [credit]. */
-    fun expandableBlockquote(credit: String? = null, block: RichTextBuilder.() -> Unit) =
-        add(InputRichBlock.ExpandableBlockQuotation(richText(block), credit?.toRichText()))
+    /** Add an expandable block quotation with nested blocks and optional plain-text [credit]. */
+    fun expandableBlockquote(credit: String? = null, block: RichBlocksBuilder.() -> Unit) =
+        add(InputRichBlock.ExpandableBlockQuotation(richBlocks(block), credit?.toRichText()))
 
     /** Add a pull quotation with optional plain-text [credit]. */
     fun pullquote(credit: String? = null, block: RichTextBuilder.() -> Unit) =

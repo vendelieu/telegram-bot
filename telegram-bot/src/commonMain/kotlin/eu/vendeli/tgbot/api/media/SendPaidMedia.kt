@@ -44,7 +44,7 @@ class SendPaidMediaAction(
  * @param directMessagesTopicId Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
  * @param starCount The number of Telegram Stars that must be paid to buy access to the media; 1-25000
  * @param media A JSON-serialized Array describing the media to be sent; up to 10 items
- * @param payload Bot-defined paid media payload, 0-128 bytes. This will not be displayed to the user, use it for your internal processes.
+ * @param payload Bot-defined paid media payload, 0-128 bytes. This will not be displayed to the user; use it for your internal processes.
  * @param caption Media caption, 0-1024 characters after entities parsing
  * @param parseMode Mode for parsing entities in the media caption. See formatting options for more details.
  * @param captionEntities A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode

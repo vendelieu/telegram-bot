@@ -5,10 +5,7 @@ abstract class ResourcePicker<T>(
 ) {
     private var pool: LoopedIterator<T> = resource.iterateLooping()
 
-    fun swapAndGet(): T {
-        pool.next()
-        return pool.current()
-    }
+    fun swapAndGet(): T = pool.next()
 
     val current: T
         get() = pool.current()

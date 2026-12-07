@@ -3,7 +3,7 @@ package eu.vendeli.tgbot.types.user
 import kotlinx.serialization.Serializable
 
 /**
- * This object represent a list of gifts.
+ * This object represents a list of gifts.
  *
  * [Api reference](https://core.telegram.org/bots/api#gifts)
  * @property gifts The list of gifts

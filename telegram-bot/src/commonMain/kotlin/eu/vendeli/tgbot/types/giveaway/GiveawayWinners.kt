@@ -21,7 +21,7 @@ import kotlinx.serialization.Serializable
  * @property unclaimedPrizeCount Optional. Number of undistributed prizes
  * @property onlyNewMembers Optional. True, if only users who had joined the chats after the giveaway started were eligible to win
  * @property wasRefunded Optional. True, if the giveaway was canceled because the payment for it was refunded
- * @property prizeDescription Optional. Description of additional giveaway prize
+ * @property prizeDescription Optional. Description of an additional giveaway prize
  */
 @Serializable
 data class GiveawayWinners(

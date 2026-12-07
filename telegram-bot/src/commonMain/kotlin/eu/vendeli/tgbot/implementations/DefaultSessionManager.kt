@@ -137,7 +137,7 @@ private class DefaultSession(
                 messageId = message.messageId,
                 chatId = message.chat.id,
                 userId = update.userOrNull?.id ?: message.from?.id,
-                kind = message.detectKind(),
+                kind = ref.messageKind,
                 direction = direction,
                 businessConnectionId = message.businessConnectionId,
                 at = Clock.System.now(),

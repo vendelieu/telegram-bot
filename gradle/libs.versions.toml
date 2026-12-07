@@ -1,12 +1,12 @@
 [versions]
-ktor = "3.6.1"
-logback = "1.6.6"
+ktor = "3.6.2"
+logback = "1.6.8"
 slf4j = "2.0.20"
 
-serialization = "1.12.0"
+serialization = "1.13.0"
 stately = "2.1.0"
 
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 coroutines = "1.11.0"
 dokka = "2.3.0"
 kotlinter = "5.7.0"
@@ -14,24 +14,26 @@ deteKT = "1.23.8"
 toml = "0.5.0"
 
 dotenv-kotlin = "6.5.1"
-kotest = "6.2.6"
-mockk = "1.14.11"
+kotest = "6.2.7"
+mockk = "1.14.13"
 kover = "0.9.11"
 krypto = "4.0.10"
 urlencoder = "1.6.0"
-ayza = "10.1.0"
-spring = "4.1.2"
+ayza = "10.1.2"
+spring = "4.2.0"
+quarkus = "3.40.1.2"
 
-ksp = "2.3.13"
+ksp = "2.3.15"
 poet = "2.4.0"
 autoservice-annotations = "1.1.1"
 autoservice-ksp = "1.2.0"
-kotlinCompileTesting = "0.14.0"
+kotlinCompileTesting = "0.16.0"
 test-retry = "1.6.6"
 
 binvalid = "0.18.2"
 publisher = "0.37.0"
 gradle-publish = "2.2.1"
+asm = "9.11.1"
 
 [libraries]
 # ktor
@@ -76,8 +78,14 @@ ksp-plugin = { module = "com.google.devtools.ksp:com.google.devtools.ksp.gradle.
 
 ayza = { module = "io.github.hakky54:ayza-for-pem", version.ref = "ayza" }
 spring-starter = { module = "org.springframework.boot:spring-boot-starter", version.ref = "spring" }
+quarkus-core = { module = "io.quarkus:quarkus-core", version.ref = "quarkus" }
+quarkus-arc = { module = "io.quarkus:quarkus-arc", version.ref = "quarkus" }
+quarkus-core-deployment = { module = "io.quarkus:quarkus-core-deployment", version.ref = "quarkus" }
+quarkus-arc-deployment = { module = "io.quarkus:quarkus-arc-deployment", version.ref = "quarkus" }
+quarkus-junit-internal = { module = "io.quarkus:quarkus-junit-internal", version.ref = "quarkus" }
 kotlin-gradlePlugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
 publisher = { module = "com.vanniktech:gradle-maven-publish-plugin", version.ref = "publisher" }
+asm = { module = "org.ow2.asm:asm", version.ref = "asm" }
 toml = { module = "net.peanuuutz.tomlkt:tomlkt", version.ref = "toml" }
 
 # plugin dependencies
@@ -94,3 +102,4 @@ kover = { id = "org.jetbrains.kotlinx.kover", version.ref = "kover" }
 ktlinter = { id = "org.jmailen.kotlinter", version.ref = "kotlinter" }
 test-retry = { id = "org.gradle.test-retry", version.ref = "test-retry" }
 deteKT = { id = "io.gitlab.arturbosch.detekt", version.ref = "deteKT" }
+quarkus-extension = { id = "io.quarkus.extension", version.ref = "quarkus" }

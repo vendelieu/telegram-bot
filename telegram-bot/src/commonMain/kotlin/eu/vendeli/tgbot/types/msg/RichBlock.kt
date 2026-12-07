@@ -141,10 +141,15 @@ sealed class RichBlock {
         val credit: RichText? = null,
     ) : RichBlock()
 
+    /**
+     * A block quotation, corresponding to the HTML tag <blockquote> with the custom attribute "expandable".
+     * @property blocks Content of the block
+     * @property credit Optional. Credit of the block
+     */
     @Serializable
     @SerialName("expandable_blockquote")
     data class ExpandableBlockQuotation(
-        val text: RichText,
+        val blocks: List<RichBlock>,
         val credit: RichText? = null,
     ) : RichBlock()
 

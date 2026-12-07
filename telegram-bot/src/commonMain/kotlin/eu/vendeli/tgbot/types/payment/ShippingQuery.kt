@@ -10,7 +10,7 @@ import kotlinx.serialization.Serializable
  * @property id Unique query identifier
  * @property from User who sent the query
  * @property invoicePayload Bot-specified invoice payload
- * @property shippingAddress User specified shipping address
+ * @property shippingAddress User-specified shipping address
  */
 @Serializable
 data class ShippingQuery(

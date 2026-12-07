@@ -29,7 +29,7 @@ class SendMediaGroupAction(
 }
 
 /**
- * Use this method to send a group of photos, live photos, videos, documents or audios as an album. Documents and audio files can be only grouped in an album with messages of the same type. On success, an Array of Message objects that were sent is returned.
+ * Use this method to send a group of photos, live photos, videos, documents or audios as an album. Documents and audio files can only be grouped in an album with messages of the same type. On success, an Array of Message objects that were sent is returned.
  *
  * [Api reference](https://core.telegram.org/bots/api#sendmediagroup)
  * @param businessConnectionId Unique identifier of the business connection on behalf of which the message will be sent

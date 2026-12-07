@@ -25,7 +25,7 @@ class SetBusinessAccountNameAction(
 }
 
 /**
- * Changes the first and last name of a managed business account. Requires the can_change_name business bot right. Returns True on success.
+ * Changes the first and last name of a managed business account. Requires the can_edit_name business bot right. Returns True on success.
  *
  * [Api reference](https://core.telegram.org/bots/api#setbusinessaccountname)
  * @param businessConnectionId Unique identifier of the business connection

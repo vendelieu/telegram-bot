@@ -42,7 +42,7 @@ class EditMessageTextAction private constructor() :
     }
 
 /**
- * Use this method to edit text, rich and game messages. On success, if the edited message is not an inline message, the edited Message is returned, otherwise True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
+ * Use this method to edit text, rich and game messages. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
  *
  * [Api reference](https://core.telegram.org/bots/api#editmessagetext)
  * @param businessConnectionId Unique identifier of the business connection on behalf of which the message to be edited was sent
@@ -53,7 +53,7 @@ class EditMessageTextAction private constructor() :
  * @param parseMode Mode for parsing entities in the message text. See formatting options for more details.
  * @param entities A JSON-serialized list of special entities that appear in message text, which can be specified instead of parse_mode
  * @param linkPreviewOptions Link preview generation options for the message
- * @param richMessage New rich content of the message; required if text isn't specified. Direct upload of new files and explicit upload of files by a URL isn't supported when an inline message is edited.
+ * @param richMessage New rich content of the message; required if text isn't specified. Direct upload of new files and explicit upload of files by a URL aren't supported when an inline message is edited.
  * @param replyMarkup A JSON-serialized object for an inline keyboard
  * @returns [Message]|[Boolean]
  */

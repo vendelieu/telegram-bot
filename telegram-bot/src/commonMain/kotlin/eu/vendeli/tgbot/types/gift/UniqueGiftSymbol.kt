@@ -9,7 +9,7 @@ import kotlinx.serialization.Serializable
  * [Api reference](https://core.telegram.org/bots/api#uniquegiftsymbol)
  * @property name Name of the symbol
  * @property sticker The sticker that represents the unique gift
- * @property rarityPerMille The number of unique gifts that receive this model for every 1000 gifts upgraded
+ * @property rarityPerMille The number of unique gifts that receive this symbol for every 1000 gifts upgraded
  */
 @Serializable
 data class UniqueGiftSymbol(

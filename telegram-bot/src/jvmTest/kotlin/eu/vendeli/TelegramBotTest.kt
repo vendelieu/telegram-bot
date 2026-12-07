@@ -8,10 +8,10 @@ import eu.vendeli.tgbot.api.media.photo
 import eu.vendeli.tgbot.api.message.editMessageText
 import eu.vendeli.tgbot.api.message.message
 import eu.vendeli.tgbot.interfaces.ctx.InputListener
-import eu.vendeli.tgbot.types.common.Update
 import eu.vendeli.tgbot.types.User
 import eu.vendeli.tgbot.types.chat.Chat
 import eu.vendeli.tgbot.types.chat.ChatType
+import eu.vendeli.tgbot.types.common.Update
 import eu.vendeli.tgbot.types.component.ExceptionHandlingStrategy
 import eu.vendeli.tgbot.types.component.MessageUpdate
 import eu.vendeli.tgbot.types.component.foldResponse
@@ -36,9 +36,12 @@ import io.kotest.matchers.nulls.shouldBeNull
 import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldContain
+import io.kotest.matchers.types.shouldBeSameInstanceAs
 import io.kotest.matchers.types.shouldNotBeSameInstanceAs
-import kotlinx.coroutines.Deferred
+import io.ktor.client.HttpClient
 import kotlin.time.Instant
+import kotlinx.coroutines.Deferred
+import kotlinx.coroutines.isActive
 import kotlinx.serialization.InternalSerializationApi
 import kotlinx.serialization.serializer
 
@@ -116,6 +119,20 @@ class TelegramBotTest : BotTestContext() {
         ) shouldBe true
 
         isFailure shouldBe false
+    }
+
+    @Test
+    fun `close releases only the http client the bot created`() {
+        val ownBot = TelegramBot("")
+        ownBot.close()
+        ownBot.httpClient.isActive shouldBe false
+
+        val sharedClient = HttpClient()
+        val sharingBot = TelegramBot("", httpClient = sharedClient)
+        sharingBot.httpClient shouldBeSameInstanceAs sharedClient
+        sharingBot.close()
+        sharedClient.isActive shouldBe true
+        sharedClient.close()
     }
 
     @Test

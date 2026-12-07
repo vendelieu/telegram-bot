@@ -32,7 +32,7 @@ class SendLocationAction(
 }
 
 /**
- * Use this method to send point on the map. On success, the sent Message is returned.
+ * Use this method to send a point on the map. On success, the sent Message is returned.
  *
  * [Api reference](https://core.telegram.org/bots/api#sendlocation)
  * @param businessConnectionId Unique identifier of the business connection on behalf of which the message will be sent

@@ -4,7 +4,7 @@ import eu.vendeli.tgbot.types.media.PhotoSize
 import kotlinx.serialization.Serializable
 
 /**
- * This object represent a user's profile pictures.
+ * This object represents a user's profile pictures.
  *
  * [Api reference](https://core.telegram.org/bots/api#userprofilephotos)
  * @property totalCount Total number of profile pictures the target user has

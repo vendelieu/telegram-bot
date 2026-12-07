@@ -38,7 +38,9 @@ jobs:
           "eu.vendeli.webapps-js",
           "eu.vendeli.webapps-jvm",
           "eu.vendeli.webapps-linuxx64",
-          "eu.vendeli.webapps-mingwx64"
+          "eu.vendeli.webapps-mingwx64",
+          "eu.vendeli.quarkus-ktgram",
+          "eu.vendeli.quarkus-ktgram-deployment"
         ]
     steps:
       - name: Delete old versions of ${{ matrix.package_name }}

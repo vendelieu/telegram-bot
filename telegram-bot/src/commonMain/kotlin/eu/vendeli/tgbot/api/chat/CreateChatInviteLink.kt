@@ -20,7 +20,7 @@ class CreateChatInviteLinkAction :
 }
 
 /**
- * Use this method to create an additional invite link for a chat. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. The link can be revoked using the method revokeChatInviteLink. Returns the new invite link as ChatInviteLink object.
+ * Use this method to create an additional invite link for a chat. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. The link can be revoked using the method revokeChatInviteLink. Returns the new invite link as a ChatInviteLink object.
  *
  * [Api reference](https://core.telegram.org/bots/api#createchatinvitelink)
  * @param chatId Unique identifier for the target chat or username of the target channel in the format @username
