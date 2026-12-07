@@ -22,14 +22,22 @@ import kotlinx.coroutines.SupervisorJob
  * @property token Token of your bot
  *
  * @param commandsPackage The place where the search for commands and inputs will be done.
+ * @param httpClient Client to use instead of one built from the configuration; the bot doesn't close it.
  * @param botConfiguration Lambda function to customize the bots instance. See [BotConfiguration]
  */
 @Suppress("MemberVisibilityCanBePrivate", "unused")
 class TelegramBot(
     internal val token: String,
     internal val commandsPackage: String? = null,
+    httpClient: HttpClient? = null,
     botConfiguration: BotConfigurator = {},
 ) {
+    constructor(
+        token: String,
+        commandsPackage: String? = null,
+        botConfiguration: BotConfigurator = {},
+    ) : this(token, commandsPackage, null, botConfiguration)
+
     /**
      * Constructor to build through configuration loader.
      */
@@ -40,23 +48,13 @@ class TelegramBot(
         config.rewriteWith(configLoader.load())
     }
 
-    constructor(
-        token: String,
-        commandsPackage: String? = null,
-        httpClient: HttpClient? = null,
-        botConfiguration: BotConfigurator = {},
-    ) : this(token, commandsPackage, botConfiguration) {
-        if (httpClient != null) {
-            // The primary constructor already built a client from the configuration; release it.
-            this.httpClient.close()
-            this.httpClient = httpClient
-            ownsHttpClient = false
-        }
-    }
-
     internal val rootJob = SupervisorJob()
     internal val config = BotConfiguration().apply(botConfiguration)
     internal val logger = config.loggerFactory.get(this::class.fqName)
+
+    /** Whether the client was built by the bot, and so is closed by [close]. */
+    private val ownsHttpClient = httpClient == null
+    internal var httpClient = httpClient ?: getConfiguredHttpClient(config.httpClient)
 
     internal val baseUrl by lazy { "${config.apiHost}/bot$token" + if (config.isTestEnv) "/test/" else "/" }
 
@@ -80,12 +78,9 @@ class TelegramBot(
      */
     val sessions: SessionManager get() = config.sessions.manager
 
-    internal var httpClient = getConfiguredHttpClient(config.httpClient)
-    private var ownsHttpClient = true
-
     init {
         loadContext()
-        logger.debug("[$identifier] Ktor using engine: ${httpClient.engine::class.simpleName}")
+        logger.debug("[$identifier] Ktor using engine: ${this.httpClient.engine::class.simpleName}")
         setupSessionManager()
     }
 
