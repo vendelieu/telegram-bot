@@ -11,6 +11,8 @@ module:ktgram-utils
 eu.vendeli.ktgram.extutils
 module:ktor-starter
 eu.vendeli.ktor.starter
+module:quarkus-ktgram
+eu.vendeli.quarkus.extension
 module:spring-ktgram-starter
 eu.vendeli.spring.starter
 module:telegram-bot
