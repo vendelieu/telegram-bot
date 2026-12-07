@@ -15178,6 +15178,7 @@ final class eu.vendeli.tgbot/TelegramBot { // eu.vendeli.tgbot/TelegramBot|null[
     final val update // eu.vendeli.tgbot/TelegramBot.update|{}update[0]
         final fun <get-update>(): eu.vendeli.tgbot.core/TgUpdateHandler // eu.vendeli.tgbot/TelegramBot.update.<get-update>|<get-update>(){}[0]
 
+    final fun close() // eu.vendeli.tgbot/TelegramBot.close|close(){}[0]
     final fun getFileDirectUrl(eu.vendeli.tgbot.types.media/File): kotlin/String? // eu.vendeli.tgbot/TelegramBot.getFileDirectUrl|getFileDirectUrl(eu.vendeli.tgbot.types.media.File){}[0]
     final suspend fun getFileContent(eu.vendeli.tgbot.types.media/File): kotlin/ByteArray? // eu.vendeli.tgbot/TelegramBot.getFileContent|getFileContent(eu.vendeli.tgbot.types.media.File){}[0]
     final suspend fun handleUpdates(kotlin.collections/List<eu.vendeli.tgbot.types.component/UpdateType>? = ...) // eu.vendeli.tgbot/TelegramBot.handleUpdates|handleUpdates(kotlin.collections.List<eu.vendeli.tgbot.types.component.UpdateType>?){}[0]

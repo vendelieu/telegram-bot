@@ -46,7 +46,12 @@ class TelegramBot(
         httpClient: HttpClient? = null,
         botConfiguration: BotConfigurator = {},
     ) : this(token, commandsPackage, botConfiguration) {
-        this.httpClient = httpClient ?: getConfiguredHttpClient(config.httpClient)
+        if (httpClient != null) {
+            // The primary constructor already built a client from the configuration; release it.
+            this.httpClient.close()
+            this.httpClient = httpClient
+            ownsHttpClient = false
+        }
     }
 
     internal val rootJob = SupervisorJob()
@@ -76,11 +81,22 @@ class TelegramBot(
     val sessions: SessionManager get() = config.sessions.manager
 
     internal var httpClient = getConfiguredHttpClient(config.httpClient)
+    private var ownsHttpClient = true
 
     init {
         loadContext()
         logger.debug("[$identifier] Ktor using engine: ${httpClient.engine::class.simpleName}")
         setupSessionManager()
+    }
+
+    /**
+     * Stops the updates listener, cancels the bot's running jobs and closes the HTTP client the bot created.
+     * A client passed to the constructor is left open, its owner closes it.
+     */
+    fun close() {
+        update.stopListener()
+        rootJob.cancel()
+        if (ownsHttpClient) httpClient.close()
     }
 
     /**
