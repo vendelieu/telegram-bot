@@ -1,5 +1,18 @@
 # Telegram-bot (KtGram) Changelog
 
+## 9.9.0
+
+* Covered Tg API [`10.5`](https://core.telegram.org/bots/api-changelog#november-22-2026): `setMySettings` to change the bot's settings (inline mode, privacy mode, topics, business connections, callback query mode, ...) through `SetMySettingsOptions` and `CallbackQueryMode`; `getMe` now returns `BotFullInfo` (with the new `activeUsernames`, `inlineQueryPlaceholder`, `needsInlineQueryLocation` and `hasTopicSidebar`); `WriteAccessAllowed.inviter`.
+* **Breaking:** the bot-only fields (`canJoinGroups`, `canReadAllGroupMessages`, `supportsInlineQueries`, `canConnectToBusiness`, `hasMainWebApp`, `hasTopicsEnabled`, `allowsUsersToCreateTopics`, `canManageBots`, `supportsGuestQueries`, `supportsJoinRequestQueries`) moved from `User` to `BotFullInfo`, following the API.
+* **Breaking:** expandable block quotations (`RichBlock.ExpandableBlockQuotation`, `InputRichBlock.ExpandableBlockQuotation`) now hold nested `blocks` instead of `text`, and the `expandableBlockquote { }` builder takes blocks like `blockquote { }`.
+* Added GraalVM native-image support: the `telegram-bot` jar ships the reflection metadata kotlinx.serialization and kotlin-reflect need, and ktnip generates metadata for the handlers, guards, filters and other classes the generated code creates, plus its `ContextLoader`.
+* Added a Quarkus extension, `quarkus-ktgram`: configures bots from `ktgram.*` properties (several bots supported), resolves handlers from CDI, applies `BotConfiguration` beans and starts long polling on startup.
+* Added `TelegramBot.close()`, which stops the listener and closes the HTTP client the bot created (a client passed to the constructor stays open).
+* Fixed `escapeMarkdown`, `escapeMarkdownV2` and `escapeHTML` returning an empty string.
+* Fixed the default HTTP client being created and left open when a custom one is passed to `TelegramBot`.
+* Fixed session tracking recording the wrong message kind.
+* Spring starter: `maxHandlingRetries` is now the number of polling attempts, before it made one fewer.
+
 ## 9.8.0
 
 * Covered Tg API [`10.4`](https://core.telegram.org/bots/api-changelog#november-9-2026).: HTML widgets (`sendWidget`, `sendSharedWidget`, `answerWidgetQuery`, `editMessageWidgetData`, `editSharedWidgetData`, `widget_query`/`shared_widget_query` updates, `InputWidgetMessageContent`, `InputSharedWidgetMessageContent`); TON wallet cards, NFTs and transfers; chat share themes (`getChatShareThemeBackdrops`); `getUniqueGift`; `deleteBusinessAccountGift`; `paid_messages_waived` service message; rich-text quotes (`TextQuote.richTexts`, `ReplyParameters.quoteRichTexts`) and `RichText.TonAddress`; `verifyChat`/`verifyUser` custom description parse mode and entities.
