@@ -21,7 +21,7 @@ krypto = "4.0.10"
 urlencoder = "1.6.0"
 ayza = "10.1.2"
 spring = "4.2.0"
-quarkus = "3.40.1.2"
+quarkus = "3.40.2"
 
 ksp = "2.3.15"
 poet = "2.4.0"
